@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPPO mt6983 内核分支对比 · 特别是 n2f 的 C14 与 C16</title>
+<style>
+:root{
+  --ink:#12212b; --ink2:#3c5566; --ink3:#6b8296; --line:#e2e8ee; --bg:#f4f6f9; --card:#fff;
+  --teal:#0d7a74; --teal-d:#0a5f5b; --amber:#c2410c; --blue:#1c4e80;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",Roboto,sans-serif;
+ font-size:15px;line-height:1.72;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px 80px}
+header{background:linear-gradient(135deg,#0e2b3a 0%,#123a4d 45%,#0d5f5a 100%);color:#eaf6ff;padding:52px 0 44px;margin-bottom:34px}
+header .wrap{padding-bottom:0}
+.kicker{letter-spacing:.22em;font-size:11.5px;text-transform:uppercase;color:#7fd8cf;font-weight:700;margin-bottom:14px}
+h1{font-size:33px;line-height:1.28;margin:0 0 14px;font-weight:800;letter-spacing:-.4px}
+h1 em{font-style:normal;color:#7fd8cf}
+.sub{color:#b7d0dc;font-size:15px;max-width:820px;margin:0}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.chip{background:rgba(255,255,255,.1);border:1px solid rgba(127,216,207,.28);color:#d7edf5;
+ padding:6px 13px;border-radius:999px;font-size:12.5px}
+.chip b{color:#7fd8cf;font-weight:700}
+main{}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 32px;margin-bottom:22px;
+ box-shadow:0 1px 2px rgba(16,40,60,.04)}
+h2{font-size:21px;margin:0 0 6px;font-weight:800;letter-spacing:-.2px;display:flex;align-items:center;gap:11px}
+h2 .n{background:var(--teal);color:#fff;font-size:12.5px;width:26px;height:26px;border-radius:8px;
+ display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex:0 0 auto}
+h3{font-size:16px;margin:26px 0 10px;font-weight:700;color:var(--blue)}
+.lead{color:var(--ink2);margin:0 0 20px;font-size:14.5px}
+p{margin:11px 0}
+code,.mono{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+code{background:#eef2f6;padding:1.5px 6px;border-radius:5px;font-size:13px;color:#0b4f4a}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0 4px}
+th{text-align:left;font-weight:700;color:var(--ink3);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
+ padding:9px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid #eef2f6;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr.hl{background:#f2faf8}
+tr.hl td:first-child{box-shadow:inset 3px 0 0 var(--teal)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sm{font-size:11.5px;color:var(--ink3)}
+.note{color:var(--ink3);font-size:12.5px}
+.strong{font-weight:700}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0 6px}
+.k{background:linear-gradient(180deg,#fbfdfd,#f2f8f7);border:1px solid #d9e7e4;border-radius:13px;padding:17px 18px}
+.k .v{font-size:27px;font-weight:800;letter-spacing:-1px;color:var(--teal-d);font-variant-numeric:tabular-nums;line-height:1.15}
+.k .v small{font-size:14px;font-weight:700;color:var(--ink3);letter-spacing:0}
+.k .l{font-size:12px;color:var(--ink3);margin-top:3px}
+.heat{font-size:10.5px;table-layout:auto;border-collapse:separate;border-spacing:1px}
+.heat th{padding:0;border:none}
+.heat th.rot{height:34px;vertical-align:bottom;text-align:center}
+.heat th.rot span{display:block;white-space:nowrap;font-size:10px;letter-spacing:0;
+ color:var(--ink2);text-transform:none;font-weight:700;padding-bottom:5px}
+.heat td{text-align:center;padding:6px 3px;font-variant-numeric:tabular-nums;font-size:10.5px;border-radius:3px}
+.heat th.rowh{width:88px;min-width:88px;font-size:11px;text-align:right;padding-right:9px;color:var(--ink2);
+ text-transform:none;letter-spacing:0;white-space:nowrap}
+@media (max-width:760px){ .heat th.rot span{font-size:8px} .heat td{font-size:8.5px;padding:4px 1px} .heat th.rowh{width:60px;min-width:60px;font-size:9px} }
+.brow{display:grid;grid-template-columns:255px 1fr 104px;gap:14px;align-items:center;margin:7px 0}
+.blab{font-size:13px;color:var(--ink2)}
+.btrack{background:#f0f3f6;border-radius:6px;height:19px;overflow:hidden}
+.bfill{height:100%;border-radius:6px}
+.bval{text-align:right;font-variant-numeric:tabular-nums;font-size:13px;font-weight:700}
+.bpct{color:var(--ink3);font-weight:600;font-size:11.5px;margin-left:7px}
+.callout{border-left:4px solid var(--teal);background:#f4faf9;padding:15px 20px;border-radius:0 11px 11px 0;margin:18px 0}
+.callout.warn{border-left-color:var(--amber);background:#fdf6f1}
+.callout b{color:var(--teal-d)}
+.callout.warn b{color:var(--amber)}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:6px 0;color:var(--ink2)}
+li b,li strong{color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pill{display:inline-block;font-size:11px;padding:2px 9px;border-radius:999px;font-weight:700;letter-spacing:.02em}
+.p-add{background:#e7f6f4;color:#0a6b64}
+.p-del{background:#fdeee7;color:#a63c11}
+.taglist{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.taglist span{background:#eef4f7;border:1px solid #dbe6ec;color:#28485c;font-size:12px;padding:3px 9px;border-radius:6px;
+ font-family:"SFMono-Regular",Consolas,monospace}
+.taglist.del span{background:#fdf1ec;border-color:#f4d9cc;color:#9d3a10}
+.tl{position:relative;margin:24px 0 8px;padding-left:26px}
+.tl:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,#0d7a74,#cfe0e6)}
+.tli{position:relative;margin:0 0 18px}
+.tli:before{content:"";position:absolute;left:-24px;top:7px;width:11px;height:11px;border-radius:50%;background:#fff;border:3px solid var(--teal)}
+.tli .y{font-size:12px;color:var(--teal-d);font-weight:800;letter-spacing:.04em}
+.tli .t{font-weight:700}
+.tli .d{font-size:13px;color:var(--ink3)}
+footer{color:var(--ink3);font-size:12.5px;text-align:center;padding:20px 0 0}
+@media (max-width:900px){
+ .kpi{grid-template-columns:repeat(2,1fr)} .grid2{grid-template-columns:1fr}
+ .brow{grid-template-columns:150px 1fr 84px} .wrap{padding:0 14px 60px} section{padding:22px 18px}
+ h1{font-size:25px} .heat{font-size:9px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="kicker">Kernel Branch Analysis · oppo-source / android_kernel_5.10_oppo_mt6983</div>
+  <h1>mt6983 内核 13 个分支的分野<br>以及 <em>Find N2 Flip 的 C14 与 C16</em> 到底差在哪</h1>
+  <p class="sub">把仓库 13 个分支的树全部落地后，用 blob 哈希做逐文件内容比对。结论是：<b>同代跨机型几乎没差别，真正的差异 88% 来自主线/LTS 同步，只有 12% 是设备相关代码</b>；而 n2f 自己的设备树从 C14 到 C16 只改了 1 行。</p>
+  <div class="chips">
+    <div class="chip">分支总数 <b>13</b></div>
+    <div class="chip">比对文件 <b>79,777</b></div>
+    <div class="chip">n2f C14→C16 差异 <b>6,478</b> 个文件</div>
+    <div class="chip">内核 5.10.168 → <b>5.10.226</b></div>
+    <div class="chip">分析时间 <b>2026-10-20</b></div>
+  </div>
+</div></header>
+
+<main class="wrap">
+
+<section>
+<h2><span class="n">1</span>先给结论</h2>
+<p class="lead">五个结论，按重要性排。</p>
+<ol>
+<li><b>分支 = 机型 × ColorOS 世代的一次快照，不是一条开发主线。</b>每个分支都是「MTK BSP 基线 + 1~2 个巨型 <code>Synchronize code for OPPO &lt;型号&gt;_&lt;版本&gt;</code> 提交」，彼此不是线性关系，不能简单 <code>git log</code> 顺着看。</li>
+<li><b>同一世代内，各机型的内核几乎是同一份代码。</b>C14 四个机型之间只差 75 个文件，C15 只差 28 个，C13 只差 210 个 —— 差的全是设备树、面板、少量外设配置。</li>
+<li><b>C16 的跨机型差异突然放大 60 倍（1,850 个文件），原因不是机型，是同步时间。</b>n2f 在 2026-01 同步（5.10.226），X5 Pro / Pad 2 在 2026-04 同步（5.10.236）；后两者之间只差 <b>9 个文件</b>。</li>
+<li><b>n2f 的 C14→C16 共 6,478 个文件有差异，但 88% 是主线/LTS 噪音。</b>设备真正相关（MTK 平台驱动 + 设备树 + OPPO 私有 + 配置）只有 <b>768 个</b>，占 11.9%。</li>
+<li><b>n2f 的硬件描述层基本冻结了。</b><code>oplus6983_22823.dts</code>（n2f 主设备树）C14→C16 只多了 <b>1 行</b>：<code>oplus,ofp-longrui-aod-config = &lt;0x4&gt;;</code>。<code>k6983v1_64.dts</code> 只改了一行注释里的邮箱。</li>
+</ol>
+<div class="callout"><b>一句话：</b>C14 和 C16 的差别不在「n2f 这台机器怎么描述」，而在「底下那套 MTK + Android 平台代码往前滚了两年半」。</div>
+</section>
+
+<section>
+<h2><span class="n">2</span>13 个分支的全景</h2>
+<p class="lead">仓库是 MT6983 与 MT6893 共用的一套 BSP 内核，机型靠分支区分，OS 世代靠分支名里的 <code>t/u/v/b</code>（Android 13/14/15/16）区分。</p>
+<table>
+<thead><tr><th>代号</th><th>分支</th><th>机型</th><th>OS</th><th>内核</th><th>最新提交</th><th>文件数</th><th>备注</th></tr></thead>
+<tbody>
+<tr><td class='mono strong'>X5P·C12</td><td class='mono sm'>oppo/mt6893_S_12.1_findx5_pro</td><td>Find X5 Pro (MT6893)</td><td>ColorOS 12.1</td><td class='mono num'>5.10.66</td><td class='mono num'>2022-04-16</td><td class='num'>78,195</td><td class='note'>唯一的 MT6893 分支，所有分支里的“异类”</td></tr>
+<tr><td class='mono strong'>n2f·C13</td><td class='mono sm'>oppo/mt6983_t_13.0.1_findn2flip</td><td>Find N2 Flip</td><td>ColorOS 13.0</td><td class='mono num'>5.10.110</td><td class='mono num'>2023-04-08</td><td class='num'>79,315</td><td class='note'>首发版本</td></tr>
+<tr><td class='mono strong'>Pad2·C13</td><td class='mono sm'>oppo/mt6983_t_13.1.0_oppopad2</td><td>OPPO Pad 2</td><td>ColorOS 13.1</td><td class='mono num'>5.10.110</td><td class='mono num'>2023-03-22</td><td class='num'>79,338</td><td class='note'></td></tr>
+<tr class='hl'><td class='mono strong'>n2f·C14</td><td class='mono sm'>oppo/dx-1/u/14.0.0_findn2_flip</td><td>Find N2 Flip</td><td>ColorOS 14.0</td><td class='mono num'>5.10.168</td><td class='mono num'>2023-12-28</td><td class='num'>79,617</td><td class='note'>唯一带 dx-1 前缀的分支</td></tr>
+<tr><td class='mono strong'>Reno9P·C14</td><td class='mono sm'>oppo/mt6983_u_14.0.0_reno9_pro</td><td>Reno9 Pro (PGX110)</td><td>ColorOS 14.0</td><td class='mono num'>5.10.168</td><td class='mono num'>2023-12-29</td><td class='num'>79,617</td><td class='note'></td></tr>
+<tr><td class='mono strong'>X5P·C14</td><td class='mono sm'>oppo_mt6983_u_14.0.0_find_x5_pro_dimensity</td><td>Find X5 Pro 天玑版</td><td>ColorOS 14.0</td><td class='mono num'>5.10.168</td><td class='mono num'>2024-03-14</td><td class='num'>79,618</td><td class='note'></td></tr>
+<tr><td class='mono strong'>Pad2·C14</td><td class='mono sm'>oppo_mt6983_u_14.0.0_oppo_pad2</td><td>OPPO Pad 2</td><td>ColorOS 14.0</td><td class='mono num'>5.10.168</td><td class='mono num'>2024-04-29</td><td class='num'>79,618</td><td class='note'></td></tr>
+<tr><td class='mono strong'>Pad2·C15</td><td class='mono sm'>oppo/mt6983_v_15.0.0_pad_2</td><td>OPPO Pad 2</td><td>ColorOS 15.0</td><td class='mono num'>5.10.209</td><td class='mono num'>2025-02-08</td><td class='num'>79,777</td><td class='note'></td></tr>
+<tr><td class='mono strong'>n2f·C15</td><td class='mono sm'>oppo/mt6983_v_15.0.0_find_n2_flip</td><td>Find N2 Flip</td><td>ColorOS 15.0</td><td class='mono num'>5.10.209</td><td class='mono num'>2025-03-12</td><td class='num'>79,777</td><td class='note'></td></tr>
+<tr><td class='mono strong'>X5P·C15</td><td class='mono sm'>oppo/mt6983_v_15.0.0_find_x5_pro</td><td>Find X5 Pro 天玑版</td><td>ColorOS 15.0</td><td class='mono num'>5.10.209</td><td class='mono num'>2025-04-03</td><td class='num'>79,777</td><td class='note'></td></tr>
+<tr class='hl'><td class='mono strong'>n2f·C16</td><td class='mono sm'>oppo/mt6983_b_16.0.0_find_n2_flip</td><td>Find N2 Flip</td><td>ColorOS 16.0</td><td class='mono num'>5.10.226</td><td class='mono num'>2026-01-07</td><td class='num'>79,348</td><td class='note'>C16 里最早同步的机型</td></tr>
+<tr><td class='mono strong'>Pad2·C16</td><td class='mono sm'>oppo/mt6983_b_16.0_pad_2</td><td>OPPO Pad 2</td><td>ColorOS 16.0</td><td class='mono num'>5.10.236</td><td class='mono num'>2026-04-13</td><td class='num'>79,358</td><td class='note'></td></tr>
+<tr><td class='mono strong'>X5P·C16</td><td class='mono sm'>oppo/mt6983_b_16.0_find_x5_pro</td><td>Find X5 Pro 天玑版</td><td>ColorOS 16.0</td><td class='mono num'>5.10.236</td><td class='mono num'>2026-04-14</td><td class='num'>79,358</td><td class='note'></td></tr>
+</tbody></table>
+<p class="note">「文件数」= 该分支根树下全部文件（含内核全量源码）。</p>
+
+<h3>分支拓扑：为什么不能用 cherry-pick</h3>
+<div class="tl">
+<div class="tli"><div class="y">2022-02 / 2022-03</div><div class="t">C13、C14 分支的 MTK BSP 基线</div><div class="d">C14 的底是 <code>440f34d8</code>（2022-03-03）</div></div>
+<div class="tli"><div class="y">2022-10-16</div><div class="t">C15 与 C16 共用的 MTK BSP 基线</div><div class="d"><code>3a9099ed [ALPS04752390] Tidy Up</code> —— 两个分支从这里分叉</div></div>
+<div class="tli"><div class="y">2023-12-28</div><div class="t">C14 一次性同步提交</div><div class="d">PGT110_14.0.0.82(CN01)，一个 commit 覆盖全部改动</div></div>
+<div class="tli"><div class="y">2025-02-10 / 03-12</div><div class="t">C15 的两次同步提交</div><div class="d">15.0.0.400 → 15.0.0.600，所以 C14→C15 之间还能拆出 2024 个细粒度提交</div></div>
+<div class="tli"><div class="y">2026-01-07</div><div class="t">C16 只挂了一个同步提交</div><div class="d">从 2022-10 的基线一步跳到 Android 16 + 5.10.226，<b>3,032 个文件的改动全压在这一个 commit 里</b></div></div>
+</div>
+<div class="callout warn"><b>实操影响：</b>C15→C16 之间没有细粒度历史，<code>git log</code> / <code>cherry-pick</code> 拿不到「某次修了什么」。想分析只能对两个分支的 tip 做整树 diff —— 也就是这份报告的做法。</div>
+</section>
+
+<section>
+<h2><span class="n">3</span>相似度矩阵：谁跟谁是一伙的</h2>
+<p class="lead">逐文件 blob 哈希比对，数字 = 内容完全相同的文件占比（对角线除外）。颜色越深越像。</p>
+<table class='heat'><thead><tr><th></th><th class='rot'><span>n2f·C13</span></th><th class='rot'><span>n2f·C14</span></th><th class='rot'><span>n2f·C15</span></th><th class='rot'><span>n2f·C16</span></th><th class='rot'><span>X5P·C12</span></th><th class='rot'><span>X5P·C14</span></th><th class='rot'><span>X5P·C15</span></th><th class='rot'><span>X5P·C16</span></th><th class='rot'><span>Pad2·C13</span></th><th class='rot'><span>Pad2·C14</span></th><th class='rot'><span>Pad2·C15</span></th><th class='rot'><span>Pad2·C16</span></th><th class='rot'><span>Reno9P·C14</span></th></tr></thead><tbody><tr><th class='rowh'>n2f·C13</th><td style='background:#0f2b3d;color:#eaf6ff;font-weight:700;' title='n2f·C13 ↔ n2f·C13 : 100.0%'></td><td style='background:rgba(13,122,116,0.506);color:#12262f;' title='n2f·C13 ↔ n2f·C14 : 92.9%'>92.9</td><td style='background:rgba(13,122,116,0.316);color:#12262f;' title='n2f·C13 ↔ n2f·C15 : 89.2%'>89.2</td><td style='background:rgba(13,122,116,0.246);color:#12262f;' title='n2f·C13 ↔ n2f·C16 : 87.6%'>87.6</td><td style='background:rgba(13,122,116,0.339);color:#12262f;' title='n2f·C13 ↔ X5P·C12 : 89.7%'>89.7</td><td style='background:rgba(13,122,116,0.506);color:#12262f;' title='n2f·C13 ↔ X5P·C14 : 92.9%'>92.9</td><td style='background:rgba(13,122,116,0.316);color:#12262f;' title='n2f·C13 ↔ X5P·C15 : 89.2%'>89.2</td><td style='background:rgba(13,122,116,0.210);color:#12262f;' title='n2f·C13 ↔ X5P·C16 : 86.7%'>86.7</td><td style='background:rgba(13,122,116,0.948);color:#ffffff;' title='n2f·C13 ↔ Pad2·C13 : 99.7%'>99.7</td><td style='background:rgba(13,122,116,0.506);color:#12262f;' title='n2f·C13 ↔ Pad2·C14 : 92.9%'>92.9</td><td style='background:rgba(13,122,116,0.316);color:#12262f;' title='n2f·C13 ↔ Pad2·C15 : 89.2%'>89.2</td><td style='background:rgba(13,122,116,0.210);color:#12262f;' title='n2f·C13 ↔ Pad2·C16 : 86.7%'>86.7</td><td style='background:rgba(13,122,116,0.506);color:#12262f;' title='n2f·C13 ↔ Reno9P·C14 : 92.9%'>92.9</td></tr><tr><th class='rowh'>n2f·C14</th><td style='background:rgba(13,122,116,0.506);color:#12262f;' title='n2f·C14 ↔ n2f·C13 : 92.9%'>92.9</td><td style='background:#0f2b3d;color:#eaf6ff;font-weight:700;' title='n2f·C14 ↔ n2f·C14 : 100.0%'></td><td style='background:rgba(13,122,116,0.582);color:#12262f;' title='n2f·C14 ↔ n2f·C15 : 94.2%'>94.2</td><td style='background:rgba(13,122,116,0.451);color:#12262f;' title='n2f·C14 ↔ n2f·C16 : 91.9%'>91.9</td><td style='background:rgba(13,122,116,0.153);color:#12262f;' title='n2f·C14 ↔ X5P·C12 : 85.1%'>85.1</td><td style='background:rgba(13,122,116,0.963);color:#ffffff;' title='n2f·C14 ↔ X5P·C14 : 99.9%'>99.9</td><td style='background:rgba(13,122,116,0.582);color:#12262f;' title='n2f·C14 ↔ X5P·C15 : 94.2%'>94.2</td><td style='background:rgba(13,122,116,0.383);color:#12262f;' title='n2f·C14 ↔ X5P·C16 : 90.6%'>90.6</td><td style='background:rgba(13,122,116,0.517);color:#12262f;' title='n2f·C14 ↔ Pad2·C13 : 93.1%'>93.1</td><td style='background:rgba(13,122,116,0.963);color:#ffffff;' title='n2f·C14 ↔ Pad2·C14 : 99.9%'>99.9</td><td style='background:rgba(13,122,116,0.582);color:#12262f;' title='n2f·C14 ↔ Pad2·C15 : 94.2%'>94.2</td><td style='background:rgba(13,122,116,0.383);color:#12262f;' title='n2f·C14 ↔ Pad2·C16 : 90.6%'>90.6</td><td style='background:rgba(13,122,116,0.963);color:#ffffff;' title='n2f·C14 ↔ Reno9P·C14 : 99.9%'>99.9</td></tr><tr><th class='rowh'>n2f·C15</th><td style='background:rgba(13,122,116,0.316);color:#12262f;' title='n2f·C15 ↔ n2f·C13 : 89.2%'>89.2</td><td style='background:rgba(13,122,116,0.582);color:#12262f;' title='n2f·C15 ↔ n2f·C14 : 94.2%'>94.2</td><td style='background:#0f2b3d;color:#eaf6ff;font-weight:700;' title='n2f·C15 ↔ n2f·C15 : 100.0%'></td><td style='background:rgba(13,122,116,0.707);color:#ffffff;' title='n2f·C15 ↔ n2f·C16 : 96.2%'>96.2</td><td style='background:rgba(13,122,116,0.073);color:#12262f;' title='n2f·C15 ↔ X5P·C12 : 82.0%'>82.0</td><td style='background:rgba(13,122,116,0.588);color:#12262f;' title='n2f·C15 ↔ X5P·C14 : 94.3%'>94.3</td><td style='background:rgba(13,122,116,0.970);color:#ffffff;' title='n2f·C15 ↔ X5P·C15 : 100.0%'>100.0</td><td style='background:rgba(13,122,116,0.600);color:#12262f;' title='n2f·C15 ↔ X5P·C16 : 94.5%'>94.5</td><td style='background:rgba(13,122,116,0.320);color:#12262f;' title='n2f·C15 ↔ Pad2·C13 : 89.3%'>89.3</td><td style='background:rgba(13,122,116,0.588);color:#12262f;' title='n2f·C15 ↔ Pad2·C14 : 94.3%'>94.3</td><td style='background:rgba(13,122,116,0.963);color:#ffffff;' title='n2f·C15 ↔ Pad2·C15 : 99.9%'>99.9</td><td style='background:rgba(13,122,116,0.600);color:#12262f;' title='n2f·C15 ↔ Pad2·C16 : 94.5%'>94.5</td><td style='background:rgba(13,122,116,0.588);color:#12262f;' title='n2f·C15 ↔ Reno9P·C14 : 94.3%'>94.3</td></tr><tr><th class='rowh'>n2f·C16</th><td style='background:rgba(13,122,116,0.246);color:#12262f;' title='n2f·C16 ↔ n2f·C13 : 87.6%'>87.6</td><td style='background:rgba(13,122,116,0.451);color:#12262f;' title='n2f·C16 ↔ n2f·C14 : 91.9%'>91.9</td><td style='background:rgba(13,122,116,0.707);color:#ffffff;' title='n2f·C16 ↔ n2f·C15 : 96.2%'>96.2</td><td style='background:#0f2b3d;color:#eaf6ff;font-weight:700;' title='n2f·C16 ↔ n2f·C16 : 100.0%'></td><td style='background:rgba(13,122,116,0.060);color:#12262f;' title='n2f·C16 ↔ X5P·C12 : 81.2%'>81.2</td><td style='background:rgba(13,122,116,0.451);color:#12262f;' title='n2f·C16 ↔ X5P·C14 : 91.9%'>91.9</td><td style='background:rgba(13,122,116,0.707);color:#ffffff;' title='n2f·C16 ↔ X5P·C15 : 96.2%'>96.2</td><td style='background:rgba(13,122,116,0.807);color:#ffffff;' title='n2f·C16 ↔ X5P·C16 : 97.7%'>97.7</td><td style='background:rgba(13,122,116,0.250);color:#12262f;' title='n2f·C16 ↔ Pad2·C13 : 87.7%'>87.7</td><td style='background:rgba(13,122,116,0.451);color:#12262f;' title='n2f·C16 ↔ Pad2·C14 : 91.9%'>91.9</td><td style='background:rgba(13,122,116,0.707);color:#ffffff;' title='n2f·C16 ↔ Pad2·C15 : 96.2%'>96.2</td><td style='background:rgba(13,122,116,0.807);color:#ffffff;' title='n2f·C16 ↔ Pad2·C16 : 97.7%'>97.7</td><td style='background:rgba(13,122,116,0.451);color:#12262f;' title='n2f·C16 ↔ Reno9P·C14 : 91.9%'>91.9</td></tr><tr><th class='rowh'>X5P·C12</th><td style='background:rgba(13,122,116,0.339);color:#12262f;' title='X5P·C12 ↔ n2f·C13 : 89.7%'>89.7</td><td style='background:rgba(13,122,116,0.153);color:#12262f;' title='X5P·C12 ↔ n2f·C14 : 85.1%'>85.1</td><td style='background:rgba(13,122,116,0.073);color:#12262f;' title='X5P·C12 ↔ n2f·C15 : 82.0%'>82.0</td><td style='background:rgba(13,122,116,0.060);color:#12262f;' title='X5P·C12 ↔ n2f·C16 : 81.2%'>81.2</td><td style='background:#0f2b3d;color:#eaf6ff;font-weight:700;' title='X5P·C12 ↔ X5P·C12 : 100.0%'></td><td style='background:rgba(13,122,116,0.153);color:#12262f;' title='X5P·C12 ↔ X5P·C14 : 85.1%'>85.1</td><td style='background:rgba(13,122,116,0.073);color:#12262f;' title='X5P·C12 ↔ X5P·C15 : 82.0%'>82.0</td><td style='background:rgba(13,122,116,0.055);color:#12262f;' title='X5P·C12 ↔ X5P·C16 : 80.4%'>80.4</td><td style='background:rgba(13,122,116,0.339);color:#12262f;' title='X5P·C12 ↔ Pad2·C13 : 89.7%'>89.7</td><td style='background:rgba(13,122,116,0.153);color:#12262f;' title='X5P·C12 ↔ Pad2·C14 : 85.1%'>85.1</td><td style='background:rgba(13,122,116,0.073);color:#12262f;' title='X5P·C12 ↔ Pad2·C15 : 82.0%'>82.0</td><td style='background:rgba(13,122,116,0.055);color:#12262f;' title='X5P·C12 ↔ Pad2·C16 : 80.4%'>80.4</td><td style='background:rgba(13,122,116,0.153);color:#12262f;' title='X5P·C12 ↔ Reno9P·C14 : 85.1%'>85.1</td></tr><tr><th class='rowh'>X5P·C14</th><td style='background:rgba(13,122,116,0.506);color:#12262f;' title='X5P·C14 ↔ n2f·C13 : 92.9%'>92.9</td><td style='background:rgba(13,122,116,0.963);color:#ffffff;' title='X5P·C14 ↔ n2f·C14 : 99.9%'>99.9</td><td style='background:rgba(13,122,116,0.588);color:#12262f;' title='X5P·C14 ↔ n2f·C15 : 94.3%'>94.3</td><td style='background:rgba(13,122,116,0.451);color:#12262f;' title='X5P·C14 ↔ n2f·C16 : 91.9%'>91.9</td><td style='background:rgba(13,122,116,0.153);color:#12262f;' title='X5P·C14 ↔ X5P·C12 : 85.1%'>85.1</td><td style='background:#0f2b3d;color:#eaf6ff;font-weight:700;' title='X5P·C14 ↔ X5P·C14 : 100.0%'></td><td style='background:rgba(13,122,116,0.588);color:#12262f;' title='X5P·C14 ↔ X5P·C15 : 94.3%'>94.3</td><td style='background:rgba(13,122,116,0.388);color:#12262f;' title='X5P·C14 ↔ X5P·C16 : 90.7%'>90.7</td><td style='background:rgba(13,122,116,0.512);color:#12262f;' title='X5P·C14 ↔ Pad2·C13 : 93.0%'>93.0</td><td style='background:rgba(13,122,116,0.970);color:#ffffff;' title='X5P·C14 ↔ Pad2·C14 : 100.0%'>100.0</td><td style='background:rgba(13,122,116,0.588);color:#12262f;' title='X5P·C14 ↔ Pad2·C15 : 94.3%'>94.3</td><td style='background:rgba(13,122,116,0.388);color:#12262f;' title='X5P·C14 ↔ Pad2·C16 : 90.7%'>90.7</td><td style='background:rgba(13,122,116,0.970);color:#ffffff;' title='X5P·C14 ↔ Reno9P·C14 : 100.0%'>100.0</td></tr><tr><th class='rowh'>X5P·C15</th><td style='background:rgba(13,122,116,0.316);color:#12262f;' title='X5P·C15 ↔ n2f·C13 : 89.2%'>89.2</td><td style='background:rgba(13,122,116,0.582);color:#12262f;' title='X5P·C15 ↔ n2f·C14 : 94.2%'>94.2</td><td style='background:rgba(13,122,116,0.970);color:#ffffff;' title='X5P·C15 ↔ n2f·C15 : 100.0%'>100.0</td><td style='background:rgba(13,122,116,0.707);color:#ffffff;' title='X5P·C15 ↔ n2f·C16 : 96.2%'>96.2</td><td style='background:rgba(13,122,116,0.073);color:#12262f;' title='X5P·C15 ↔ X5P·C12 : 82.0%'>82.0</td><td style='background:rgba(13,122,116,0.588);color:#12262f;' title='X5P·C15 ↔ X5P·C14 : 94.3%'>94.3</td><td style='background:#0f2b3d;color:#eaf6ff;font-weight:700;' title='X5P·C15 ↔ X5P·C15 : 100.0%'></td><td style='background:rgba(13,122,116,0.600);color:#12262f;' title='X5P·C15 ↔ X5P·C16 : 94.5%'>94.5</td><td style='background:rgba(13,122,116,0.320);color:#12262f;' title='X5P·C15 ↔ Pad2·C13 : 89.3%'>89.3</td><td style='background:rgba(13,122,116,0.588);color:#12262f;' title='X5P·C15 ↔ Pad2·C14 : 94.3%'>94.3</td><td style='background:rgba(13,122,116,0.963);color:#ffffff;' title='X5P·C15 ↔ Pad2·C15 : 99.9%'>99.9</td><td style='background:rgba(13,122,116,0.600);color:#12262f;' title='X5P·C15 ↔ Pad2·C16 : 94.5%'>94.5</td><td style='background:rgba(13,122,116,0.588);color:#12262f;' title='X5P·C15 ↔ Reno9P·C14 : 94.3%'>94.3</td></tr><tr><th class='rowh'>X5P·C16</th><td style='background:rgba(13,122,116,0.210);color:#12262f;' title='X5P·C16 ↔ n2f·C13 : 86.7%'>86.7</td><td style='background:rgba(13,122,116,0.383);color:#12262f;' title='X5P·C16 ↔ n2f·C14 : 90.6%'>90.6</td><td style='background:rgba(13,122,116,0.600);color:#12262f;' title='X5P·C16 ↔ n2f·C15 : 94.5%'>94.5</td><td style='background:rgba(13,122,116,0.807);color:#ffffff;' title='X5P·C16 ↔ n2f·C16 : 97.7%'>97.7</td><td style='background:rgba(13,122,116,0.055);color:#12262f;' title='X5P·C16 ↔ X5P·C12 : 80.4%'>80.4</td><td style='background:rgba(13,122,116,0.388);color:#12262f;' title='X5P·C16 ↔ X5P·C14 : 90.7%'>90.7</td><td style='background:rgba(13,122,116,0.600);color:#12262f;' title='X5P·C16 ↔ X5P·C15 : 94.5%'>94.5</td><td style='background:#0f2b3d;color:#eaf6ff;font-weight:700;' title='X5P·C16 ↔ X5P·C16 : 100.0%'></td><td style='background:rgba(13,122,116,0.214);color:#12262f;' title='X5P·C16 ↔ Pad2·C13 : 86.8%'>86.8</td><td style='background:rgba(13,122,116,0.388);color:#12262f;' title='X5P·C16 ↔ Pad2·C14 : 90.7%'>90.7</td><td style='background:rgba(13,122,116,0.600);color:#12262f;' title='X5P·C16 ↔ Pad2·C15 : 94.5%'>94.5</td><td style='background:rgba(13,122,116,0.970);color:#ffffff;' title='X5P·C16 ↔ Pad2·C16 : 100.0%'>100.0</td><td style='background:rgba(13,122,116,0.388);color:#12262f;' title='X5P·C16 ↔ Reno9P·C14 : 90.7%'>90.7</td></tr><tr><th class='rowh'>Pad2·C13</th><td style='background:rgba(13,122,116,0.948);color:#ffffff;' title='Pad2·C13 ↔ n2f·C13 : 99.7%'>99.7</td><td style='background:rgba(13,122,116,0.517);color:#12262f;' title='Pad2·C13 ↔ n2f·C14 : 93.1%'>93.1</td><td style='background:rgba(13,122,116,0.320);color:#12262f;' title='Pad2·C13 ↔ n2f·C15 : 89.3%'>89.3</td><td style='background:rgba(13,122,116,0.250);color:#12262f;' title='Pad2·C13 ↔ n2f·C16 : 87.7%'>87.7</td><td style='background:rgba(13,122,116,0.339);color:#12262f;' title='Pad2·C13 ↔ X5P·C12 : 89.7%'>89.7</td><td style='background:rgba(13,122,116,0.512);color:#12262f;' title='Pad2·C13 ↔ X5P·C14 : 93.0%'>93.0</td><td style='background:rgba(13,122,116,0.320);color:#12262f;' title='Pad2·C13 ↔ X5P·C15 : 89.3%'>89.3</td><td style='background:rgba(13,122,116,0.214);color:#12262f;' title='Pad2·C13 ↔ X5P·C16 : 86.8%'>86.8</td><td style='background:#0f2b3d;color:#eaf6ff;font-weight:700;' title='Pad2·C13 ↔ Pad2·C13 : 100.0%'></td><td style='background:rgba(13,122,116,0.512);color:#12262f;' title='Pad2·C13 ↔ Pad2·C14 : 93.0%'>93.0</td><td style='background:rgba(13,122,116,0.320);color:#12262f;' title='Pad2·C13 ↔ Pad2·C15 : 89.3%'>89.3</td><td style='background:rgba(13,122,116,0.214);color:#12262f;' title='Pad2·C13 ↔ Pad2·C16 : 86.8%'>86.8</td><td style='background:rgba(13,122,116,0.512);color:#12262f;' title='Pad2·C13 ↔ Reno9P·C14 : 93.0%'>93.0</td></tr><tr><th class='rowh'>Pad2·C14</th><td style='background:rgba(13,122,116,0.506);color:#12262f;' title='Pad2·C14 ↔ n2f·C13 : 92.9%'>92.9</td><td style='background:rgba(13,122,116,0.963);color:#ffffff;' title='Pad2·C14 ↔ n2f·C14 : 99.9%'>99.9</td><td style='background:rgba(13,122,116,0.588);color:#12262f;' title='Pad2·C14 ↔ n2f·C15 : 94.3%'>94.3</td><td style='background:rgba(13,122,116,0.451);color:#12262f;' title='Pad2·C14 ↔ n2f·C16 : 91.9%'>91.9</td><td style='background:rgba(13,122,116,0.153);color:#12262f;' title='Pad2·C14 ↔ X5P·C12 : 85.1%'>85.1</td><td style='background:rgba(13,122,116,0.970);color:#ffffff;' title='Pad2·C14 ↔ X5P·C14 : 100.0%'>100.0</td><td style='background:rgba(13,122,116,0.588);color:#12262f;' title='Pad2·C14 ↔ X5P·C15 : 94.3%'>94.3</td><td style='background:rgba(13,122,116,0.388);color:#12262f;' title='Pad2·C14 ↔ X5P·C16 : 90.7%'>90.7</td><td style='background:rgba(13,122,116,0.512);color:#12262f;' title='Pad2·C14 ↔ Pad2·C13 : 93.0%'>93.0</td><td style='background:#0f2b3d;color:#eaf6ff;font-weight:700;' title='Pad2·C14 ↔ Pad2·C14 : 100.0%'></td><td style='background:rgba(13,122,116,0.588);color:#12262f;' title='Pad2·C14 ↔ Pad2·C15 : 94.3%'>94.3</td><td style='background:rgba(13,122,116,0.388);color:#12262f;' title='Pad2·C14 ↔ Pad2·C16 : 90.7%'>90.7</td><td style='background:rgba(13,122,116,0.970);color:#ffffff;' title='Pad2·C14 ↔ Reno9P·C14 : 100.0%'>100.0</td></tr><tr><th class='rowh'>Pad2·C15</th><td style='background:rgba(13,122,116,0.316);color:#12262f;' title='Pad2·C15 ↔ n2f·C13 : 89.2%'>89.2</td><td style='background:rgba(13,122,116,0.582);color:#12262f;' title='Pad2·C15 ↔ n2f·C14 : 94.2%'>94.2</td><td style='background:rgba(13,122,116,0.963);color:#ffffff;' title='Pad2·C15 ↔ n2f·C15 : 99.9%'>99.9</td><td style='background:rgba(13,122,116,0.707);color:#ffffff;' title='Pad2·C15 ↔ n2f·C16 : 96.2%'>96.2</td><td style='background:rgba(13,122,116,0.073);color:#12262f;' title='Pad2·C15 ↔ X5P·C12 : 82.0%'>82.0</td><td style='background:rgba(13,122,116,0.588);color:#12262f;' title='Pad2·C15 ↔ X5P·C14 : 94.3%'>94.3</td><td style='background:rgba(13,122,116,0.963);color:#ffffff;' title='Pad2·C15 ↔ X5P·C15 : 99.9%'>99.9</td><td style='background:rgba(13,122,116,0.600);color:#12262f;' title='Pad2·C15 ↔ X5P·C16 : 94.5%'>94.5</td><td style='background:rgba(13,122,116,0.320);color:#12262f;' title='Pad2·C15 ↔ Pad2·C13 : 89.3%'>89.3</td><td style='background:rgba(13,122,116,0.588);color:#12262f;' title='Pad2·C15 ↔ Pad2·C14 : 94.3%'>94.3</td><td style='background:#0f2b3d;color:#eaf6ff;font-weight:700;' title='Pad2·C15 ↔ Pad2·C15 : 100.0%'></td><td style='background:rgba(13,122,116,0.600);color:#12262f;' title='Pad2·C15 ↔ Pad2·C16 : 94.5%'>94.5</td><td style='background:rgba(13,122,116,0.588);color:#12262f;' title='Pad2·C15 ↔ Reno9P·C14 : 94.3%'>94.3</td></tr><tr><th class='rowh'>Pad2·C16</th><td style='background:rgba(13,122,116,0.210);color:#12262f;' title='Pad2·C16 ↔ n2f·C13 : 86.7%'>86.7</td><td style='background:rgba(13,122,116,0.383);color:#12262f;' title='Pad2·C16 ↔ n2f·C14 : 90.6%'>90.6</td><td style='background:rgba(13,122,116,0.600);color:#12262f;' title='Pad2·C16 ↔ n2f·C15 : 94.5%'>94.5</td><td style='background:rgba(13,122,116,0.807);color:#ffffff;' title='Pad2·C16 ↔ n2f·C16 : 97.7%'>97.7</td><td style='background:rgba(13,122,116,0.055);color:#12262f;' title='Pad2·C16 ↔ X5P·C12 : 80.4%'>80.4</td><td style='background:rgba(13,122,116,0.388);color:#12262f;' title='Pad2·C16 ↔ X5P·C14 : 90.7%'>90.7</td><td style='background:rgba(13,122,116,0.600);color:#12262f;' title='Pad2·C16 ↔ X5P·C15 : 94.5%'>94.5</td><td style='background:rgba(13,122,116,0.970);color:#ffffff;' title='Pad2·C16 ↔ X5P·C16 : 100.0%'>100.0</td><td style='background:rgba(13,122,116,0.214);color:#12262f;' title='Pad2·C16 ↔ Pad2·C13 : 86.8%'>86.8</td><td style='background:rgba(13,122,116,0.388);color:#12262f;' title='Pad2·C16 ↔ Pad2·C14 : 90.7%'>90.7</td><td style='background:rgba(13,122,116,0.600);color:#12262f;' title='Pad2·C16 ↔ Pad2·C15 : 94.5%'>94.5</td><td style='background:#0f2b3d;color:#eaf6ff;font-weight:700;' title='Pad2·C16 ↔ Pad2·C16 : 100.0%'></td><td style='background:rgba(13,122,116,0.388);color:#12262f;' title='Pad2·C16 ↔ Reno9P·C14 : 90.7%'>90.7</td></tr><tr><th class='rowh'>Reno9P·C14</th><td style='background:rgba(13,122,116,0.506);color:#12262f;' title='Reno9P·C14 ↔ n2f·C13 : 92.9%'>92.9</td><td style='background:rgba(13,122,116,0.963);color:#ffffff;' title='Reno9P·C14 ↔ n2f·C14 : 99.9%'>99.9</td><td style='background:rgba(13,122,116,0.588);color:#12262f;' title='Reno9P·C14 ↔ n2f·C15 : 94.3%'>94.3</td><td style='background:rgba(13,122,116,0.451);color:#12262f;' title='Reno9P·C14 ↔ n2f·C16 : 91.9%'>91.9</td><td style='background:rgba(13,122,116,0.153);color:#12262f;' title='Reno9P·C14 ↔ X5P·C12 : 85.1%'>85.1</td><td style='background:rgba(13,122,116,0.970);color:#ffffff;' title='Reno9P·C14 ↔ X5P·C14 : 100.0%'>100.0</td><td style='background:rgba(13,122,116,0.588);color:#12262f;' title='Reno9P·C14 ↔ X5P·C15 : 94.3%'>94.3</td><td style='background:rgba(13,122,116,0.388);color:#12262f;' title='Reno9P·C14 ↔ X5P·C16 : 90.7%'>90.7</td><td style='background:rgba(13,122,116,0.512);color:#12262f;' title='Reno9P·C14 ↔ Pad2·C13 : 93.0%'>93.0</td><td style='background:rgba(13,122,116,0.970);color:#ffffff;' title='Reno9P·C14 ↔ Pad2·C14 : 100.0%'>100.0</td><td style='background:rgba(13,122,116,0.588);color:#12262f;' title='Reno9P·C14 ↔ Pad2·C15 : 94.3%'>94.3</td><td style='background:rgba(13,122,116,0.388);color:#12262f;' title='Reno9P·C14 ↔ Pad2·C16 : 90.7%'>90.7</td><td style='background:#0f2b3d;color:#eaf6ff;font-weight:700;' title='Reno9P·C14 ↔ Reno9P·C14 : 100.0%'></td></tr></tbody></table>
+<p class="note">可以清楚看到三块「大方块」：C13 组、C14 组、C15/C16 组。C14 那一行几乎全是 99.9%，说明四个机型共用一模一样的树。</p>
+
+<h3>关键分支对的差异文件数</h3>
+<table>
+<thead><tr><th>分支 A</th><th></th><th>分支 B</th><th>差异文件</th><th>内容相同</th><th>性质</th><th>说明</th></tr></thead>
+<tbody>
+<tr class='key'><td class='mono'>n2f·C14</td><td class='arrow'>↔</td><td class='mono'>n2f·C16</td><td class='num'><b>6478</b></td><td class='num'>91.9%</td><td>越两代（C14→C16）</td><td class='note'>用户这次要看的核心对比</td></tr>
+<tr><td class='mono'>n2f·C15</td><td class='arrow'>↔</td><td class='mono'>n2f·C16</td><td class='num'><b>3032</b></td><td class='num'>96.2%</td><td>上代到当前（C15→C16）</td><td class='note'></td></tr>
+<tr><td class='mono'>n2f·C14</td><td class='arrow'>↔</td><td class='mono'>n2f·C15</td><td class='num'><b>4602</b></td><td class='num'>94.2%</td><td>C14→C15</td><td class='note'></td></tr>
+<tr><td class='mono'>n2f·C13</td><td class='arrow'>↔</td><td class='mono'>n2f·C14</td><td class='num'><b>5628</b></td><td class='num'>92.9%</td><td>C13→C14</td><td class='note'></td></tr>
+<tr><td class='mono'>n2f·C16</td><td class='arrow'>↔</td><td class='mono'>X5P·C16</td><td class='num'><b>1850</b></td><td class='num'>97.7%</td><td>同代跨机型（C16）</td><td class='note'>差 3 个月同步 → 1847 个文件</td></tr>
+<tr><td class='mono'>X5P·C16</td><td class='arrow'>↔</td><td class='mono'>Pad2·C16</td><td class='num'><b>9</b></td><td class='num'>100.0%</td><td>同代跨机型（C16，同周同步）</td><td class='note'>几乎完全相同</td></tr>
+<tr><td class='mono'>n2f·C15</td><td class='arrow'>↔</td><td class='mono'>X5P·C15</td><td class='num'><b>28</b></td><td class='num'>100.0%</td><td>同代跨机型（C15）</td><td class='note'></td></tr>
+<tr><td class='mono'>n2f·C14</td><td class='arrow'>↔</td><td class='mono'>X5P·C14</td><td class='num'><b>75</b></td><td class='num'>99.9%</td><td>同代跨机型（C14）</td><td class='note'></td></tr>
+<tr><td class='mono'>n2f·C13</td><td class='arrow'>↔</td><td class='mono'>Pad2·C13</td><td class='num'><b>210</b></td><td class='num'>99.7%</td><td>同代跨机型（C13）</td><td class='note'></td></tr>
+</tbody></table>
+<div class="callout"><b>读法：</b>「差异文件」= 修改 + 新增 + 删除的总数。同代跨机型的数字（9 ~ 210）和跨代的数字（3,000 ~ 6,500）差了一个数量级 —— 这就是分支之间差异的真正来源：<b>世代，而不是机型</b>。</div>
+</section>
+
+<section>
+<h2><span class="n">4</span>n2f：C14 → C16 深潜</h2>
+<p class="lead">Find N2 Flip（CPH2437 / PGT110，OPPO 项目号 <b>22823</b>）从 ColorOS 14（2023-12，5.10.168）到 ColorOS 16（2026-01，5.10.226）。</p>
+
+<div class="kpi">
+<div class="k"><div class="v">6,478</div><div class="l">有差异的文件</div></div>
+<div class="k"><div class="v">5,829<small> / 190 / 459</small></div><div class="l">修改 / 新增 / 删除</div></div>
+<div class="k"><div class="v">58</div><div class="l">跨过的 LTS 版本数<br>（5.10.168 → 226）</div></div>
+<div class="k"><div class="v">768<small> · 11.9%</small></div><div class="l">真正设备相关的文件</div></div>
+</div>
+
+<h3>差异构成：88% 是主线同步</h3>
+<p>把 6,478 个文件按归属分类。灰色系全部是上游主线 / LTS 稳定版带上来的补丁（内核从 5.10.168 滚到 5.10.226，58 个版本），跟 n2f 这台机器没关系；真正属于 MTK 平台和 OPPO 定制的只有最下面三行。</p>
+<div class="brow"><div class="blab">主线驱动同步（LTS）</div>
+        <div class="btrack"><div class="bfill" style="width:44.71%;background:#8fa3b8"></div></div>
+        <div class="bval">2,896<span class="bpct">44.7%</span></div></div>
+<div class="brow"><div class="blab">通用内核 / fs / net / mm（LTS）</div>
+        <div class="btrack"><div class="bfill" style="width:22.43%;background:#a7b6c4"></div></div>
+        <div class="bval">1,453<span class="bpct">22.4%</span></div></div>
+<div class="brow"><div class="blab">其他架构（x86/arm/mips…，LTS）</div>
+        <div class="btrack"><div class="bfill" style="width:11.72%;background:#bcc7d2"></div></div>
+        <div class="bval">759<span class="bpct">11.7%</span></div></div>
+<div class="brow"><div class="blab">MTK 平台驱动</div>
+        <div class="btrack"><div class="bfill" style="width:7.98%;background:#0d7a74"></div></div>
+        <div class="bval">517<span class="bpct">8.0%</span></div></div>
+<div class="brow"><div class="blab">头文件 / GKI ABI</div>
+        <div class="btrack"><div class="bfill" style="width:5.28%;background:#c9d2db"></div></div>
+        <div class="bval">342<span class="bpct">5.3%</span></div></div>
+<div class="brow"><div class="blab">设备树 DTS</div>
+        <div class="btrack"><div class="bfill" style="width:3.89%;background:#f0a13c"></div></div>
+        <div class="bval">252<span class="bpct">3.9%</span></div></div>
+<div class="brow"><div class="blab">其他杂项</div>
+        <div class="btrack"><div class="bfill" style="width:3.20%;background:#d8dee5"></div></div>
+        <div class="bval">207<span class="bpct">3.2%</span></div></div>
+<div class="brow"><div class="blab">OPPO 私有驱动</div>
+        <div class="btrack"><div class="bfill" style="width:0.74%;background:#c2410c"></div></div>
+        <div class="bval">48<span class="bpct">0.7%</span></div></div>
+<div class="brow"><div class="blab">配置 / defconfig</div>
+        <div class="btrack"><div class="bfill" style="width:0.06%;background:#e5e9ee"></div></div>
+        <div class="bval">4<span class="bpct">0.1%</span></div></div>
+<div class="callout"><b>计算口径：</b>设备相关 = MTK 平台驱动 517 + MTK 设备树 199 + OPPO 私有 48 + 配置 4 = <b>768</b> 个文件。<br>换句话说，如果只看「跟 n2f 有关」的改动，工作量是 768 个文件而不是 6,478 个。</div>
+
+<h3>MTK 平台驱动改了什么</h3>
+<table>
+<thead><tr><th>子模块</th><th class="num">文件</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class='mono'>imgsensor</td><td class='num'>312</td><td>相机 sensor 驱动大清洗：砍掉旧项目 242 个，补少量新 sensor</td></tr>
+<tr><td class='mono'>typec</td><td class='num'>22</td><td>充电 / USB Type-C 协议栈更新</td></tr>
+<tr><td class='mono'>lens</td><td class='num'>21</td><td>对焦马达（VCM）驱动</td></tr>
+<tr><td class='mono'>flashlight</td><td class='num'>11</td><td>闪光灯驱动增删</td></tr>
+<tr><td class='mono'>eccci</td><td class='num'>10</td><td>基带 ECCCI 通道</td></tr>
+<tr><td class='mono'>sched</td><td class='num'>8</td><td>MTK 调度器 / EAS 调参</td></tr>
+<tr><td class='mono'>cam_cal</td><td class='num'>7</td><td>相机模组标定数据，新增 23081(omegac2) 系列</td></tr>
+<tr><td class='mono'>cmdq</td><td class='num'>5</td><td>显示 / 相机命令队列</td></tr>
+<tr><td class='mono'>aw37004</td><td class='num'>4</td><td>新增 regulator 驱动（全新目录）</td></tr>
+<tr><td class='mono'>mddp / vow / adsp</td><td class='num'>10</td><td>网络加速、语音唤醒、DSP 子系统</td></tr>
+</tbody></table>
+<p class="note">注：imgsensor 的 312 个文件里绝大多数是<b>删除</b> —— C16 把 21641 / 21143 / 21121 / 21861 / 22017 / 22047 等老项目的相机驱动整批砍掉了，n2f 用到的几颗（s5k3p9sp / imx355 / gc02m1 / ov64b 的 22823 版本）原样保留。</p>
+
+<h3>config 层面的真实差异</h3>
+<p><code>kernel/configs/oplus6983.config</code> 两个版本<b>完全一样</b>（46 行，零差异）。真正的差异在 <code>mgk_64_k510_defconfig</code>（MTK 平台综合配置，925 → 941 行，50 行改动）：</p>
+<div class="grid2">
+<div>
+<p><span class="pill p-add">C16 新增 21 项</span></p>
+<div class="taglist">
+<span>OPLUS_SCHED_TUNE=y</span><span>OPLUS_FEATURE_QOS_SCHED=m</span><span>OPLUS_BINDER_REF_OPT=y</span><span>OPLUS_FEATURE_SKIP_CAMERA_UX=y</span><span>OPLUS_FEATURE_VT_CAP=m</span><span>OPLUS_FEATURE_PIPELINE=y</span><span>OPLUS_FEATURE_KSWAPD_OPT=m</span><span>OPLUS_SENSOR_USE_BLANK_MODE=m</span><span>OPLUS_SENSOR_USE_SCREENSHOT_INFO=m</span><span>OPLUS_FEATURE_KP_FREEZE_DETECT=m</span><span>ABORT_MM_OPT=m</span><span>OPLUS_FEATURE_FREQQOS_MONITOR=m</span><span>OPLUS_FG_PROTECT=y</span><span>OPLUS_FEATURE_WAKER_IDENTIFY=m</span><span>OPLUS_FEATURE_HUNGTASK_GAIA=y</span><span>OPLUS_CHG_TEST_KIT=m</span><span>CRYPTO_LZ4K=m</span><span>TOUCHSCREEN_HBP_CORE=m</span><span>TOUCHPANEL_FOCAL_FT3683G=m</span><span>TCPC_RT1711H=m</span><span>REGULATOR_WL28681C=m</span>
+</div>
+</div>
+<div>
+<p><span class="pill p-del">C16 移除 / 替换</span></p>
+<div class="taglist del">
+<span>FAKE_CAP → 被 VT_CAP 取代</span><span>9 个老项目屏幕面板驱动（21121/21143/21641/21861/22017/22047）</span><span>3 个 AW36515 闪光灯（21121/22017/22047）</span><span>USB_NET_AX8817X / AX88179_178A（主线删除）</span>
+</div>
+</div>
+</div>
+<p style="margin-top:16px">方向很清楚：C16 在调度与内存管理（<code>SCHED_TUNE</code>、<code>QOS_SCHED</code>、<code>FREQQOS_MONITOR</code>、<code>KSWAPD_OPT</code>、<code>ABORT_MM_OPT</code>）、卡顿检测（<code>KP_FREEZE_DETECT</code>、<code>HUNGTASK_GAIA</code>、<code>WAKER_IDENTIFY</code>）、充电（<code>FG_PROTECT</code>、<code>CHG_TEST_KIT</code>）三块加了料，同时把上一代机型的面板、闪光灯、sensor 配置整批裁掉。</p>
+
+<h3>设备树：几乎没动</h3>
+<table>
+<thead><tr><th>文件</th><th class="num">C14 行数</th><th class="num">C16 行数</th><th class="num">增/删</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="mono">dts/mediatek/oplus6983_22823.dts</td><td class="num">1254</td><td class="num">1255</td><td class="num">+1 / 0</td><td>n2f 主设备树，只多了一行 <code>oplus,ofp-longrui-aod-config = &lt;0x4&gt;</code></td></tr>
+<tr><td class="mono">dts/mediatek/k6983v1_64.dts</td><td class="num">1104</td><td class="num">1104</td><td class="num">+1 / -1</td><td>仅注释里的作者邮箱写法变了</td></tr>
+</tbody></table>
+<p>整树层面 DTS 有 252 个文件差异，但那是<b>仓库级裁剪</b>：<code>oplus*.dts</code> 从 126 个（C15）砍到 53 个（C16），删的是别的老项目，n2f 自己的 <code>oplus6983_22823.dts</code> 原封不动。MT6983 平台保留的项目三代表完全一致：<b>21007 / 22021 / 22021_EVB / 22823 / 22921</b>。</p>
+
+<h3>OPPO 私有代码：只动了 14 个文件 + 面板驱动</h3>
+<p>目录结构三代表完全一致（<code>drivers/soc/oplus</code>、<code>drivers/power/oplus</code>、<code>drivers/android/oplus_binder</code>、<code>drivers/nfc/oplus_nfc</code>、<code>drivers/misc/oplus_gpio</code>、<code>drivers/gpu/drm/oplus</code>）。内容改动集中在：</p>
+<ul>
+<li><b><code>drivers/gpu/drm/oplus/</code>（12 个文件）</b> —— 显示框架：DC 调光、AOD、屏下指纹（<code>onscreenfingerprint</code>）、温补、面板私有 API。这是 OPPO 改动最集中的一块。</li>
+<li><b><code>drivers/gpu/drm/panel/oplus22823_tm_nt37705_fhd_dsi_cmd.c</code></b> —— n2f 自己的天马 NT37705 面板驱动（另一个 <code>oplus22921_novatek_nt36532w_vdo_144hz.c</code> 是 22921 项目的）。</li>
+<li><b><code>oplus_nfc.c</code>、<code>device_info.c</code>、<code>oplus_connectivity_sla.c</code></b> —— 各改 1 个文件。</li>
+<li><code>oplus6789.config</code> / <code>oplus6895.config</code> —— 是别的平台的配置，顺手同步。</li>
+</ul>
+
+<div class="callout"><b>n2f 的完整「身份」清单：</b>项目号 22823 · 主设备树 <code>oplus6983_22823.dts</code> · 面板 <code>oplus22823_tm_nt37705_fhd_dsi_cmd</code> · 配置片段 <code>oplus6983.config</code> · 相机 sensor 组合 <code>s5k3p9sp / imx355 / gc02m1 / ov64b @22823</code>。</div>
+</section>
+
+<section>
+<h2><span class="n">5</span>这些差异对你能干什么</h2>
+<h3>如果想把 C16 的东西往 C14 搬</h3>
+<ul>
+<li><b>别整树搬。</b>6,478 个文件里 5,710 个是主线补丁，搬过来等于把 5.10.168 强升到 5.10.226，风险远大于收益。</li>
+<li><b>优先搬 <code>drivers/gpu/drm/oplus/</code>（12 个文件）+ 面板驱动</b>，这是唯一成块、且和硬件强绑定的 OPPO 私有改动，也最可能是新功能所在（AOD / 调光 / 屏下指纹）。</li>
+<li><b>其次是 defconfig 里那 21 个 OPPO 新 config</b>，但要连带对应的驱动代码一起看 —— 单独开 <code>OPLUS_SCHED_TUNE</code> 而没有对应实现会直接编译失败。</li>
+<li><b>设备树基本不用管。</b>1 行的 <code>ofp-longrui-aod-config</code> 可以照抄。</li>
+</ul>
+
+<h3>如果只是想搞清楚「我的机器在哪个分支」</h3>
+<ul>
+<li>型号 → 项目号 → dts。n2f = <b>22823</b>；MT6983 平台还有 21007 / 22021 / 22921 三条线。</li>
+<li>同一世代随便挑一个 MT6983 分支都行 —— C14 四个机型之间只差 75 个文件，C15 只差 28 个。但<b>跨世代必须挑对</b>。</li>
+<li>C16 想拿最新补丁，用 <b>X5 Pro 天玑版（5.10.236）</b>那个分支，它比 n2f 的 C16 新 10 个 LTS 版本、1,847 个文件。</li>
+</ul>
+
+<h3>反直觉的两个点</h3>
+<div class="grid2">
+<div class="callout"><b>「同代不同机型」几乎等于同一份代码。</b><br>C15 的 n2f 和 Pad 2 只差 49 个文件，C16 的 X5 Pro 和 Pad 2 只差 9 个。OPPO 是拿一套树给所有同代机型打补丁，机型差异只落在 dts 和极少数驱动上。</div>
+<div class="callout warn"><b>「同代不同时间同步」可以差出 1,850 个文件。</b><br>C16 内部 n2f 和 X5 Pro 的差异，比 C14→C15 跨一代的差异（4,602）的一半还多，纯粹因为 n2f 早了 3 个月、LTS 落后 10 个版本。</div>
+</div>
+</section>
+
+<section>
+<h2><span class="n">6</span>方法 &amp; 复现</h2>
+<p class="lead">为了不下载几十 G 源码，用「只取 tree、不取 blob」的部分克隆完成全部比对。</p>
+<ol>
+<li><code>git init --bare</code> 后对每个分支 <code>git fetch --depth 1 --filter=blob:none</code> —— 只落地 79k 个文件的目录树和 blob 哈希，13 个分支合计约 60&nbsp;MB。</li>
+<li><b>相似度矩阵</b>用 <code>git ls-tree -r</code> 导出的「路径 → blob sha」做逐文件比对，路径相同且 sha 相同即为「内容完全一致」—— 不需要下载任何文件内容。</li>
+<li><b>差异文件清单</b>用 <code>git diff --name-status --no-renames A B</code>，同样只走 tree，秒级完成。</li>
+<li><b>具体内容</b>（defconfig、设备树、config 片段）按需 <code>git show</code> 懒加载单个 blob，总共只拉了不到 20 个文件。</li>
+</ol>
+<p>仓库里落地的裸仓库在 <code>E:/新建文件夹/mt6983db</code>，可以直接接着查：</p>
+<p><code>cd mt6983db &amp;&amp; git diff --name-status oppo/dx-1/u/14.0.0_findn2_flip oppo/mt6983_b_16.0.0_find_n2_flip | less</code></p>
+</section>
+
+<footer>数据来源：github.com/oppo-source/android_kernel_5.10_oppo_mt6983 · 13 个分支的 tip 快照 · 逐文件 blob 哈希比对</footer>
+</main>
+</body>
+</html>

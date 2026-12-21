@@ -1,0 +1,13 @@
+# 构建产物与镜像一律不入库
+*.ko
+*.img
+*.zip
+*.bin
+*.cpio
+*.cpio.gz
+*.lz4
+__pycache__/
+*.pyc
+out/
+logs/
+*.log

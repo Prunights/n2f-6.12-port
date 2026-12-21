@@ -1,0 +1,1005 @@
+{
+  "generated_at": "2026-12-07T12:08:48.952475+08:00",
+  "device_contacted": false,
+  "reference_commit": "499570b05bedcdfa3156cc90801ed96e4a7a91c2",
+  "reference_capture_manifest": "/mnt/e/新建文件夹/n2f-6.12-lab/reference-route-20261207-v1/source-manifest.json",
+  "reference_capture_manifest_sha256": "461c609b70644e9c158a60c6d4d370c64c783cadde3dba2511a0f5cfed613f43",
+  "reference_module_lists": {
+    "normal": {
+      "count": 219,
+      "wdt_first": true,
+      "modules": [
+        "mtk_wdt.ko",
+        "pinctrl-mtk-v2.ko",
+        "pinctrl-mtk-common-v2_debug.ko",
+        "i2c-mt65xx.ko",
+        "mtk-icc-core.ko",
+        "pinctrl-mt6895.ko",
+        "mt6315-regulator-vendor.ko",
+        "mt6363-regulator.ko",
+        "mt6368-regulator.ko",
+        "mtk-pmic-keys-vendor.ko",
+        "mtk-scpsys-bringup.ko",
+        "mtk-spmi-pmic.ko",
+        "reset-ti-syscon.ko",
+        "aee-proc.ko",
+        "aee_aed.ko",
+        "clk-common.ko",
+        "clk-fmeter-mt6895.ko",
+        "clk-mt6895.ko",
+        "clk-mt6895-adsp.ko",
+        "clk-mt6895-bus.ko",
+        "clk-mt6895-cam.ko",
+        "clk-mt6895-ccu.ko",
+        "clk-mt6895-img.ko",
+        "clk-mt6895-mdpsys.ko",
+        "clk-mt6895-mfgcfg.ko",
+        "clk-mt6895-mmsys.ko",
+        "clk-mt6895-peri.ko",
+        "clk-mt6895-vcodec.ko",
+        "hwccf.ko",
+        "mtk-pmic-wrap.ko",
+        "mtk-scpsys.ko",
+        "mtk-scpsys-mt6895.ko",
+        "aee_rs.ko",
+        "mtk-mbox.ko",
+        "mtk_dramc.ko",
+        "mtk-mbox-mailbox.ko",
+        "phy-mtk-ufs.ko",
+        "phy-mtk-xsphy_xaga.ko",
+        "mca_sysfs.ko",
+        "mca_event.ko",
+        "mca_log.ko",
+        "bq28z610.ko",
+        "device-apc-common.ko",
+        "mrdump.ko",
+        "spmi-mtk-pmif-vendor.ko",
+        "mtk-iommu-util.ko",
+        "iommu_debug.ko",
+        "mmprofile.ko",
+        "vcp_status.ko",
+        "mtk-mminfra-util.ko",
+        "mtk-smi.ko",
+        "emi.ko",
+        "mtk-smi-dbg.ko",
+        "mtk-cmdq-drv-ext.ko",
+        "cmdq-platform-mt6895.ko",
+        "gz_trusty_mod.ko",
+        "gz_ipc_mod.ko",
+        "gz_tz_system.ko",
+        "cmdq-sec-drv.ko",
+        "cmdq_helper_inf.ko",
+        "device-apc-mt6895.ko",
+        "emi-fake-eng-v2.ko",
+        "emi-mpu.ko",
+        "emi-slb.ko",
+        "kfifo_buf.ko",
+        "industrialio-triggered-buffer.ko",
+        "leds-mtk.ko",
+        "drm_dma_helper.ko",
+        "mtk-dvfsrc.ko",
+        "mtk-emibus-icc.ko",
+        "mm-monitor-platform-mt6895.ko",
+        "mtk-mm-monitor-controller.ko",
+        "mtk-mmdvfs.ko",
+        "mtk-mmdvfs-debug.ko",
+        "mtk-mmdebug-vcp-stub.ko",
+        "mtk_rpmsg_mbox.ko",
+        "mtk_tinysys_ipi.ko",
+        "mtk-mmdvfs-v3.ko",
+        "mmqos-common.ko",
+        "mmqos-mt6895.ko",
+        "mmqos_wrapper.ko",
+        "mtk-afe-external.ko",
+        "tinysys-scmi.ko",
+        "mtk-mminfra-debug.ko",
+        "mtk_slbc.ko",
+        "mtk_sync.ko",
+        "system_heap.ko",
+        "mtk-mml.ko",
+        "mediatek-drm.ko",
+        "mtk-drm-gateic.ko",
+        "rt4831a_drv.ko",
+        "leds-mtk-disp.ko",
+        "charger_class.ko",
+        "ln8000_charger.ko",
+        "mmsram.ko",
+        "monitor_hang.ko",
+        "mt6375-adc.ko",
+        "mtk-dvfsrc-regulator.ko",
+        "mtk-emi.ko",
+        "gzvm_hooks.ko",
+        "iommu-secure.ko",
+        "mtk-iommu-vendor.ko",
+        "mtk-mminfra-imax.ko",
+        "mtk-mml-mt6895.ko",
+        "adapter_class.ko",
+        "mca_charge_mievent.ko",
+        "mtk_charger_algorithm_class.ko",
+        "pd_dbg_info.ko",
+        "tcpc_class.ko",
+        "mtk_charger_framework.ko",
+        "mtk_chg_type_det.ko",
+        "trusted_mem.ko",
+        "mtk_sec_heap.ko",
+        "mtk_disp_sec.ko",
+        "mtk_pd_adapter.ko",
+        "mtk_pd_charging.ko",
+        "ufcs_class.ko",
+        "mtk_ufcs_adapter.ko",
+        "nt36672c.ko",
+        "nxp_i2c.ko",
+        "irq-dbg.ko",
+        "spi-mt65xx.ko",
+        "p73.ko",
+        "leds-ktz8863a.ko",
+        "panel-l16-36-02-0b-dsc-vdo.ko",
+        "panel-l16-42-02-0a-dsc-vdo.ko",
+        "pd_cp_manager.ko",
+        "extdev_io_class.ko",
+        "rt5133-regulator.ko",
+        "rtc-mt6685.ko",
+        "sc8551.ko",
+        "slbc_trace.ko",
+        "slbc_ipi.ko",
+        "slbc_mt6895.ko",
+        "tcpc_mt6360.ko",
+        "tcpc_mt6375.ko",
+        "tcpc_mt6379.ko",
+        "tcpc_rt1711h.ko",
+        "tcpci_late_sync.ko",
+        "ufcs_mt6379.ko",
+        "blocktag.ko",
+        "rpmb.ko",
+        "ufs-mediatek-mod.ko",
+        "mii.ko",
+        "usbnet.ko",
+        "vcp.ko",
+        "bootprof.ko",
+        "drm_display_helper.ko",
+        "emi-fake-eng.ko",
+        "haptic.ko",
+        "hf_manager.ko",
+        "isee.ko",
+        "mt6375.ko",
+        "mt6375-auxadc.ko",
+        "mt6685-audclk.ko",
+        "mt6685-core.ko",
+        "mtk-devinfo.ko",
+        "mtk-mmdvfs-ftrace.ko",
+        "mtu3_xaga.ko",
+        "mux_switch.ko",
+        "pmic_lbat_service.ko",
+        "usbserial.ko",
+        "mtk_gpueb.ko",
+        "mtk_gpu_hal.ko",
+        "mtk_dynamic_loading_throttling.ko",
+        "mtk_mdpm.ko",
+        "mtk_pbm.ko",
+        "mtk_gpufreq_wrapper.ko",
+        "mtk_gpufreq_mt6895.ko",
+        "mali_mgm.ko",
+        "mali_prot_alloc.ko",
+        "sspm_v3.ko",
+        "mtk_qos.ko",
+        "mtk_gpu_qos.ko",
+        "mtk-dvfsrc-helper.ko",
+        "thermal_interface.ko",
+        "ged.ko",
+        "mali_kbase.ko",
+        "mediatek-cpufreq-hw.ko",
+        "rps_perf.ko",
+        "ccmni.ko",
+        "ccci_util_lib.ko",
+        "ccci_auxadc.ko",
+        "smpu.ko",
+        "ccci_md_all.ko",
+        "ccci_ccif.ko",
+        "ccci_dpmaif.ko",
+        "pmic_lvsys_notify.ko",
+        "mtk_low_battery_throttling.ko",
+        "connadp.ko",
+        "connfem.ko",
+        "conninfra.ko",
+        "wmt_chrdev_wifi_connac2.ko",
+        "rfkill.ko",
+        "cfg80211.ko",
+        "mddp.ko",
+        "wlan_drv_gen4m_6895.ko",
+        "bluetooth.ko",
+        "btif_drv.ko",
+        "bt_drv_6895.ko",
+        "mtk-spmi-pmic-adc.ko",
+        "mt6368-accdet.ko",
+        "mtk-btcvsd.ko",
+        "nvmem-mt635x-efuse.ko",
+        "mtk-scp-ultra.ko",
+        "snd-soc-mt6368.ko",
+        "adsp.ko",
+        "scp.ko",
+        "adsp-v2.ko",
+        "audio_ipi.ko",
+        "snd-soc-mtk-scp-ultra.ko",
+        "snd-soc-audiodsp-common.ko",
+        "mtk-soc-offload-common.ko",
+        "mtk_bp_thl.ko",
+        "snd-soc-mtk-common.ko",
+        "mtk-sp-spk-amp.ko",
+        "snd-soc-mt6895-afe.ko",
+        "snd-soc-tfa98xx.ko",
+        "mt6895-mt6368.ko"
+      ]
+    },
+    "recovery": {
+      "count": 162,
+      "wdt_first": true,
+      "modules": [
+        "mtk_wdt.ko",
+        "pinctrl-mtk-v2.ko",
+        "pinctrl-mtk-common-v2_debug.ko",
+        "i2c-mt65xx.ko",
+        "mtk-icc-core.ko",
+        "pinctrl-mt6895.ko",
+        "mt6315-regulator-vendor.ko",
+        "mt6363-regulator.ko",
+        "mt6368-regulator.ko",
+        "mtk-pmic-keys-vendor.ko",
+        "mtk-scpsys-bringup.ko",
+        "mtk-spmi-pmic.ko",
+        "reset-ti-syscon.ko",
+        "aee-proc.ko",
+        "aee_aed.ko",
+        "clk-common.ko",
+        "clk-fmeter-mt6895.ko",
+        "clk-mt6895.ko",
+        "clk-mt6895-adsp.ko",
+        "clk-mt6895-bus.ko",
+        "clk-mt6895-cam.ko",
+        "clk-mt6895-ccu.ko",
+        "clk-mt6895-img.ko",
+        "clk-mt6895-mdpsys.ko",
+        "clk-mt6895-mfgcfg.ko",
+        "clk-mt6895-mmsys.ko",
+        "clk-mt6895-peri.ko",
+        "clk-mt6895-vcodec.ko",
+        "hwccf.ko",
+        "mtk-pmic-wrap.ko",
+        "mtk-scpsys.ko",
+        "mtk-scpsys-mt6895.ko",
+        "aee_rs.ko",
+        "mtk-mbox.ko",
+        "mtk_dramc.ko",
+        "mtk-mbox-mailbox.ko",
+        "phy-mtk-ufs.ko",
+        "phy-mtk-xsphy_xaga.ko",
+        "mca_sysfs.ko",
+        "mca_event.ko",
+        "mca_log.ko",
+        "bq28z610.ko",
+        "device-apc-common.ko",
+        "mrdump.ko",
+        "spmi-mtk-pmif-vendor.ko",
+        "mtk-iommu-util.ko",
+        "iommu_debug.ko",
+        "mmprofile.ko",
+        "vcp_status.ko",
+        "mtk-mminfra-util.ko",
+        "mtk-smi.ko",
+        "emi.ko",
+        "mtk-smi-dbg.ko",
+        "mtk-cmdq-drv-ext.ko",
+        "cmdq-platform-mt6895.ko",
+        "gz_trusty_mod.ko",
+        "gz_ipc_mod.ko",
+        "gz_tz_system.ko",
+        "cmdq-sec-drv.ko",
+        "cmdq_helper_inf.ko",
+        "device-apc-mt6895.ko",
+        "emi-fake-eng-v2.ko",
+        "emi-mpu.ko",
+        "emi-slb.ko",
+        "kfifo_buf.ko",
+        "industrialio-triggered-buffer.ko",
+        "leds-mtk.ko",
+        "drm_dma_helper.ko",
+        "mtk-dvfsrc.ko",
+        "mtk-emibus-icc.ko",
+        "mm-monitor-platform-mt6895.ko",
+        "mtk-mm-monitor-controller.ko",
+        "mtk-mmdvfs.ko",
+        "mtk-mmdvfs-debug.ko",
+        "mtk-mmdebug-vcp-stub.ko",
+        "mtk_rpmsg_mbox.ko",
+        "mtk_tinysys_ipi.ko",
+        "mtk-mmdvfs-v3.ko",
+        "mmqos-common.ko",
+        "mmqos-mt6895.ko",
+        "mmqos_wrapper.ko",
+        "mtk-afe-external.ko",
+        "tinysys-scmi.ko",
+        "mtk-mminfra-debug.ko",
+        "mtk_slbc.ko",
+        "mtk_sync.ko",
+        "system_heap.ko",
+        "mtk-mml.ko",
+        "mediatek-drm.ko",
+        "mtk-drm-gateic.ko",
+        "rt4831a_drv.ko",
+        "leds-mtk-disp.ko",
+        "charger_class.ko",
+        "ln8000_charger.ko",
+        "mmsram.ko",
+        "monitor_hang.ko",
+        "mt6375-adc.ko",
+        "mtk-dvfsrc-regulator.ko",
+        "mtk-emi.ko",
+        "gzvm_hooks.ko",
+        "iommu-secure.ko",
+        "mtk-iommu-vendor.ko",
+        "mtk-mminfra-imax.ko",
+        "mtk-mml-mt6895.ko",
+        "adapter_class.ko",
+        "mca_charge_mievent.ko",
+        "mtk_charger_algorithm_class.ko",
+        "pd_dbg_info.ko",
+        "tcpc_class.ko",
+        "mtk_charger_framework.ko",
+        "mtk_chg_type_det.ko",
+        "trusted_mem.ko",
+        "mtk_sec_heap.ko",
+        "mtk_disp_sec.ko",
+        "mtk_pd_adapter.ko",
+        "mtk_pd_charging.ko",
+        "ufcs_class.ko",
+        "mtk_ufcs_adapter.ko",
+        "nt36672c.ko",
+        "nxp_i2c.ko",
+        "irq-dbg.ko",
+        "spi-mt65xx.ko",
+        "p73.ko",
+        "leds-ktz8863a.ko",
+        "panel-l16-36-02-0b-dsc-vdo.ko",
+        "panel-l16-42-02-0a-dsc-vdo.ko",
+        "pd_cp_manager.ko",
+        "extdev_io_class.ko",
+        "rt5133-regulator.ko",
+        "rtc-mt6685.ko",
+        "sc8551.ko",
+        "slbc_trace.ko",
+        "slbc_ipi.ko",
+        "slbc_mt6895.ko",
+        "tcpc_mt6360.ko",
+        "tcpc_mt6375.ko",
+        "tcpc_mt6379.ko",
+        "tcpc_rt1711h.ko",
+        "tcpci_late_sync.ko",
+        "ufcs_mt6379.ko",
+        "blocktag.ko",
+        "rpmb.ko",
+        "ufs-mediatek-mod.ko",
+        "mii.ko",
+        "usbnet.ko",
+        "vcp.ko",
+        "bootprof.ko",
+        "drm_display_helper.ko",
+        "emi-fake-eng.ko",
+        "haptic.ko",
+        "hf_manager.ko",
+        "isee.ko",
+        "mt6375.ko",
+        "mt6375-auxadc.ko",
+        "mt6685-audclk.ko",
+        "mt6685-core.ko",
+        "mtk-devinfo.ko",
+        "mtk-mmdvfs-ftrace.ko",
+        "mtu3_xaga.ko",
+        "mux_switch.ko",
+        "pmic_lbat_service.ko",
+        "usbserial.ko"
+      ]
+    }
+  },
+  "local_reference_hashes_rechecked": {
+    "Image": "f7042d5f7898b3222d84a69e168897ffd0f47d25d206ca2eecdf1da53e5e69cb",
+    "Module.symvers": "fbc48a3e51d565890265723e7f9b1656bb99cd9a6e48d7de6380b2635e5d0686",
+    "vmlinux.symvers": "cee10fbc19b5cf280d289c56e6daefa3c00c018622c05872041de9db930ada24",
+    "System.map": "354a6ae3c2a03ccb5cd7e428ba6336133d3236a2fa15b69bc2c54a39a64ba054",
+    "kernel.config": "70ab9bd57e873787cf165d7c3bda3b458da3049c19654db5771e24e96eb7955c"
+  },
+  "local_checkout_revision_checks": [
+    {
+      "path": "/home/administrator/wb-n2f-6.12-20261206/build/kernel",
+      "commit": "49c23544dbfb75daa8adef329cb0d01b84d2a6ab",
+      "tracked_status": ""
+    },
+    {
+      "path": "/home/administrator/wb-n2f-6.12-20261206/common",
+      "commit": "67fe3c9df146f5752b3cd5c69c8e0460221a8018",
+      "tracked_status": ""
+    },
+    {
+      "path": "/home/administrator/wb-n2f-6.12-20261206/prebuilts/clang/host/linux-x86",
+      "commit": "77c95e8253c2c82ffd4fee92c0ad9f5ac1e8ca04",
+      "tracked_status": ""
+    },
+    {
+      "path": "/home/administrator/wb-n2f-6.12-20261206/prebuilts/rust",
+      "commit": "5c78b1e636b2bf68d46a6980437590fddca64147",
+      "tracked_status": ""
+    },
+    {
+      "path": "/home/administrator/wb-n2f-6.12-20261206/prebuilts/ndk-r26",
+      "commit": "e535051ebc04204cec44bde38f62385d63180388",
+      "tracked_status": ""
+    }
+  ],
+  "local_config": {
+    "CONFIG_CC_VERSION_TEXT": "\"Android (14043575, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)\"",
+    "CONFIG_RUSTC_VERSION_TEXT": "\"rustc 1.82.0-dev (f6e511eec 2024-10-15) (Android Rust Toolchain version linux-12909517)\"",
+    "CONFIG_ARM64_4K_PAGES": "y",
+    "CONFIG_RUST": "y",
+    "CONFIG_CFI_CLANG": "y",
+    "CONFIG_DEBUG_INFO_BTF": "y",
+    "CONFIG_TRIM_UNUSED_KSYMS": "y",
+    "CONFIG_LTO_NONE": "y",
+    "CONFIG_ANDROID_BINDER_IPC": "y",
+    "CONFIG_SCSI_UFSHCD": "y",
+    "CONFIG_SCSI_UFS_MEDIATEK": "not enabled",
+    "CONFIG_PHY_MTK_UFS": "not enabled",
+    "CONFIG_MTK_IOMMU": "not enabled",
+    "CONFIG_DRM_MEDIATEK": "not enabled"
+  },
+  "local_export_records": 9938,
+  "local_vendor_boot": {
+    "file": "/mnt/e/新建文件夹/reference/n2f-usb-20261206/vendor_boot_a.img",
+    "sha256": "a788f372311f3e006beabe28923fae35fbcc8f11ee7a04321db1cefb60c851d4",
+    "version": 4,
+    "table_bytes": 216,
+    "fragments": 2,
+    "entry_bytes": 108,
+    "bootconfig_bytes": 0
+  },
+  "local_init_exec_syscalls": [],
+  "evidence": [
+    {
+      "file": "/mnt/e/新建文件夹/n2f-6.12-lab/ack-r1-local-build/kleaf-build.log",
+      "bytes": 1758,
+      "sha256": "6ea3163980bdb30fbe540b6d7d1283736948c42d9a887d2feb447e660a746247",
+      "selected_lines": [
+        {
+          "line": 19,
+          "text": "ERROR: no such package 'prebuilts/rust/linux-x86/1.82.0': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package."
+        },
+        {
+          "line": 21,
+          "text": "ERROR: /home/administrator/wb-n2f-6.12-20261206/build/kernel/kleaf/impl/BUILD.bazel:535:18: every rule of type kernel_toolchains implicitly depends upon the target '//prebuilts/rust/linux-x86/1.82.0:binaries', but this target could not be found because of: no such package 'prebuilts/rust/linux-x86/1.82.0': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package."
+        }
+      ]
+    },
+    {
+      "file": "/mnt/e/新建文件夹/n2f-6.12-lab/ack-r1-local-build-02/kleaf-build.log",
+      "bytes": 2570,
+      "sha256": "8d7e9796f44e91cd7eb844034c919cf51c885dbf33163da837307ac708691bfb",
+      "selected_lines": [
+        {
+          "line": 24,
+          "text": "ERROR: no such package '@@+_repo_rules+prebuilt_ndk//': None of [\"/home/administrator/wb-n2f-6.12-20261206/prebuilts/ndk-r27\", \"/home/administrator/wb-n2f-6.12-20261206/prebuilts/ndk-r26\"] exists"
+        },
+        {
+          "line": 25,
+          "text": "ERROR: /home/administrator/wb-n2f-6.12-20261206/out/bazel/output_user_root/30d1ea2d812debe4e89ed2827308a85b/external/+kernel_toolchain_ext+kleaf_clang_toolchain/BUILD.bazel:25:17: @@+kernel_toolchain_ext+kleaf_clang_toolchain//:3_default_android_arm64_clang_toolchain_linker_files depends on @@+_repo_rules+prebuilt_ndk//:sysroot_aarch64-linux-android31_files in repository @@+_repo_rules+prebuilt_ndk which failed to fetch. no such package '@@+_repo_rules+prebuilt_ndk//': None of [\"/home/administrator/wb-n2f-6.12-20261206/prebuilts/ndk-r27\", \"/home/administrator/wb-n2f-6.12-20261206/prebuilts/ndk-r26\"] exists"
+        }
+      ]
+    },
+    {
+      "file": "/mnt/e/新建文件夹/n2f-6.12-lab/ack-r1-local-build-03/kleaf-build.log",
+      "bytes": 13991,
+      "sha256": "b8a7bd734216cdf0f29f1d4c1db476eb1e33473086710126271cbdbf5f90c194",
+      "selected_lines": [
+        {
+          "line": 182,
+          "text": "INFO: Build completed successfully, 616 total actions"
+        }
+      ]
+    },
+    {
+      "file": "/mnt/e/新建文件夹/n2f-6.12-lab/ack-r1-local-build-03/reference-only/artifact-checks.txt",
+      "bytes": 1562,
+      "sha256": "09e05319d488c6a1c5e5a097476ca4512ed1bbcef954c676f2a03fc12ebf99ea",
+      "selected_lines": [
+        {
+          "line": 10,
+          "text": "Full STG ABI comparison and n2f vendor module / boot compatibility: not tested."
+        },
+        {
+          "line": 15,
+          "text": "  CONFIG_ARM64_4K_PAGES=y"
+        },
+        {
+          "line": 16,
+          "text": "  CONFIG_LTO_NONE=y"
+        },
+        {
+          "line": 17,
+          "text": "  CONFIG_RUST=y"
+        },
+        {
+          "line": 18,
+          "text": "  CONFIG_DEBUG_INFO_BTF=y"
+        },
+        {
+          "line": 19,
+          "text": "  CONFIG_CFI_CLANG=y"
+        },
+        {
+          "line": 20,
+          "text": "  CONFIG_MODVERSIONS=y"
+        },
+        {
+          "line": 21,
+          "text": "  CONFIG_LTO_CLANG_THIN=not set"
+        },
+        {
+          "line": 22,
+          "text": "  CONFIG_TRIM_UNUSED_KSYMS=y"
+        }
+      ]
+    },
+    {
+      "file": "/mnt/e/新建文件夹/n2f-6.12-lab/bringup/ramdisk-acm-src/n2f-acm-init.c",
+      "bytes": 27311,
+      "sha256": "5cee09bd5e61129e053cea6f73d0d13ee1cfb09ea9169bb50c74dd2e0f6f4f05",
+      "selected_lines": [
+        {
+          "line": 528,
+          "text": "    if ((rc = (int)S(mount, \"proc\", \"/proc\", \"proc\", safe, 0, 0)) ||"
+        },
+        {
+          "line": 529,
+          "text": "        (rc = (int)S(mount, \"sysfs\", \"/sys\", \"sysfs\", safe, 0, 0)) ||"
+        },
+        {
+          "line": 530,
+          "text": "        (rc = (int)S(mount, \"tmpfs\", \"/dev\", \"tmpfs\", N2F_MS_NOSUID | N2F_MS_NOEXEC, \"mode=0755,size=64k\", 0))) return rc;"
+        },
+        {
+          "line": 544,
+          "text": "    say(s, \"n2f: init start (v12 WDT-only extension)\\n\");"
+        },
+        {
+          "line": 546,
+          "text": "    say(s, \"n2f: init start (v11 diagnostics)\\n\");"
+        },
+        {
+          "line": 575,
+          "text": "    rc = (int)S(mount, \"configfs\", \"/sys/kernel/config\", \"configfs\", safe, 0, 0);"
+        },
+        {
+          "line": 649,
+          "text": "__attribute__((noreturn)) void _start(void)"
+        }
+      ]
+    },
+    {
+      "file": "/mnt/e/新建文件夹/n2f-6.12-lab/module-audit.txt",
+      "bytes": 20923,
+      "sha256": "f9aac3a2a946d3c4d3e049bf8ae56e8724df541ea40d07fc169ae8080e87ebe0",
+      "selected_lines": [
+        {
+          "line": 6,
+          "text": "- OPPO 5.10 drivers/clk/mediatek/Makefile defines clk-common.o as a MediaTek composite (clk-mtk.o, clk-pll.o, clk-gate.o, etc.). The SiRF clk-common.c same-stem entry is a false positive for n2f. This Makefile also has CONFIG_COMMON_CLK_MT6983 -> clk-mt6983.o."
+        },
+        {
+          "line": 7,
+          "text": "- OPPO 5.10 drivers/scsi/ufs/Makefile delegates CONFIG_SCSI_UFS_MEDIATEK to vendor/ and builds ufs-mediatek-dbg.o separately. Inspect the vendor subdirectory before using the same-stem 6.12 UFS candidate."
+        },
+        {
+          "line": 8,
+          "text": "- xaga 6.12 kernel/kernel_device_modules-6.12/drivers/watchdog/Makefile explicitly builds mtk_wdt.o under CONFIG_DEVICE_MODULES_MEDIATEK_WATCHDOG. This is a build target, not proof of n2f binding or 6.12 ABI compliance."
+        }
+      ]
+    },
+    {
+      "file": "/mnt/e/新建文件夹/n2f-6.12-lab/bringup/p0/v13-preflight-20261207.json",
+      "bytes": 28125,
+      "sha256": "507173914ab23997cbd9083aabb474a9790c04d72b9aac5b48addf98d559ac30",
+      "selected_lines": []
+    },
+    {
+      "file": "/mnt/e/新建文件夹/reference/n2f-usb-20261206/fstab.mt6983",
+      "bytes": 8627,
+      "sha256": "d21fb6df1df501cf93636522b9a86c2e10c3bb37ed66cde244d585521d6ee55c",
+      "selected_lines": [
+        {
+          "line": 9,
+          "text": "system /system ext4 ro wait,slotselect,avb=vbmeta_system,logical,first_stage_mount,avb_keys=/avb/q-gsi.avbpubkey:/avb/r-gsi.avbpubkey:/avb/s-gsi.avbpubkey"
+        },
+        {
+          "line": 10,
+          "text": "system /system erofs ro wait,slotselect,avb=vbmeta_system,logical,first_stage_mount,avb_keys=/avb/q-gsi.avbpubkey:/avb/r-gsi.avbpubkey:/avb/s-gsi.avbpubkey"
+        },
+        {
+          "line": 12,
+          "text": "vendor /vendor ext4 ro wait,slotselect,avb,logical,first_stage_mount"
+        },
+        {
+          "line": 13,
+          "text": "vendor /vendor erofs ro wait,slotselect,avb,logical,first_stage_mount"
+        },
+        {
+          "line": 16,
+          "text": "product /product ext4 ro wait,slotselect,avb,logical,first_stage_mount"
+        },
+        {
+          "line": 17,
+          "text": "product /product erofs ro wait,slotselect,avb,logical,first_stage_mount"
+        },
+        {
+          "line": 21,
+          "text": "system_ext /system_ext ext4 ro wait,slotselect,avb,logical,first_stage_mount"
+        },
+        {
+          "line": 22,
+          "text": "system_ext /system_ext erofs ro wait,slotselect,avb,logical,first_stage_mount"
+        },
+        {
+          "line": 25,
+          "text": "odm /odm ext4 ro wait,slotselect,logical,first_stage_mount,nofail"
+        },
+        {
+          "line": 26,
+          "text": "odm /odm erofs ro wait,slotselect,logical,first_stage_mount,nofail"
+        },
+        {
+          "line": 32,
+          "text": "my_product /mnt/vendor/my_product ext4 ro,barrier=1 wait,slotselect,logical,first_stage_mount,nofail"
+        },
+        {
+          "line": 33,
+          "text": "my_product /mnt/vendor/my_product erofs ro wait,slotselect,logical,first_stage_mount,nofail"
+        },
+        {
+          "line": 34,
+          "text": "my_engineering /mnt/vendor/my_engineering ext4 ro,barrier=1 wait,slotselect,logical,first_stage_mount,nofail"
+        },
+        {
+          "line": 35,
+          "text": "my_engineering /mnt/vendor/my_engineering erofs ro wait,slotselect,logical,first_stage_mount,nofail"
+        },
+        {
+          "line": 36,
+          "text": "my_company /mnt/vendor/my_company ext4 ro,barrier=1 wait,slotselect,logical,first_stage_mount,nofail"
+        },
+        {
+          "line": 37,
+          "text": "my_company /mnt/vendor/my_company erofs ro wait,slotselect,logical,first_stage_mount,nofail"
+        },
+        {
+          "line": 38,
+          "text": "my_carrier /mnt/vendor/my_carrier ext4 ro,barrier=1 wait,slotselect,logical,first_stage_mount,nofail"
+        },
+        {
+          "line": 39,
+          "text": "my_carrier /mnt/vendor/my_carrier erofs ro wait,slotselect,logical,first_stage_mount,nofail"
+        },
+        {
+          "line": 40,
+          "text": "my_region /mnt/vendor/my_region ext4 ro,barrier=1 wait,slotselect,logical,first_stage_mount,nofail"
+        },
+        {
+          "line": 41,
+          "text": "my_region /mnt/vendor/my_region erofs ro wait,slotselect,logical,first_stage_mount,nofail"
+        },
+        {
+          "line": 42,
+          "text": "my_heytap /mnt/vendor/my_heytap ext4 ro,barrier=1 wait,slotselect,logical,first_stage_mount,nofail"
+        },
+        {
+          "line": 43,
+          "text": "my_heytap /mnt/vendor/my_heytap erofs ro wait,slotselect,logical,first_stage_mount,nofail"
+        },
+        {
+          "line": 44,
+          "text": "my_stock /mnt/vendor/my_stock ext4 ro,barrier=1 wait,slotselect,logical,first_stage_mount,nofail"
+        },
+        {
+          "line": 45,
+          "text": "my_stock /mnt/vendor/my_stock erofs ro wait,slotselect,logical,first_stage_mount,nofail"
+        },
+        {
+          "line": 46,
+          "text": "my_preload /mnt/vendor/my_preload ext4 ro,barrier=1 wait,slotselect,logical,first_stage_mount,nofail"
+        },
+        {
+          "line": 47,
+          "text": "my_preload /mnt/vendor/my_preload erofs ro wait,slotselect,logical,first_stage_mount,nofail"
+        },
+        {
+          "line": 48,
+          "text": "my_bigball /mnt/vendor/my_bigball ext4 ro,barrier=1 wait,slotselect,logical,first_stage_mount,nofail"
+        },
+        {
+          "line": 49,
+          "text": "my_bigball /mnt/vendor/my_bigball erofs ro wait,slotselect,logical,first_stage_mount,nofail"
+        },
+        {
+          "line": 50,
+          "text": "my_manifest /mnt/vendor/my_manifest ext4 ro,barrier=1 wait,slotselect,logical,first_stage_mount,nofail"
+        },
+        {
+          "line": 51,
+          "text": "my_manifest /mnt/vendor/my_manifest erofs ro wait,slotselect,logical,first_stage_mount,nofail"
+        },
+        {
+          "line": 53,
+          "text": "/dev/block/by-name/oplusreserve2 /mnt/vendor/oplusreserve ext4 nosuid,nodev,noatime,barrier=1 wait,check,first_stage_mount,nofail"
+        },
+        {
+          "line": 54,
+          "text": "/dev/block/by-name/oplusreserve2 /mnt/oplus/op2 ext4 nosuid,nodev,noatime,barrier=1 check,first_stage_mount,nofail"
+        },
+        {
+          "line": 69,
+          "text": "vendor_dlkm /vendor_dlkm ext4 ro wait,slotselect,avb,logical,first_stage_mount"
+        },
+        {
+          "line": 72,
+          "text": "odm_dlkm /odm_dlkm ext4 ro wait,slotselect,avb,logical,first_stage_mount"
+        },
+        {
+          "line": 76,
+          "text": "/dev/block/by-name/metadata /metadata ext4 noatime,nosuid,nodev,discard wait,check,formattable,first_stage_mount"
+        },
+        {
+          "line": 78,
+          "text": "/dev/block/by-name/userdata /data f2fs noatime,nosuid,nodev,discard,noflush_merge,fsync_mode=nobarrier,reserve_root=134217,resgid=1065,inlinecrypt wait,check,formattable,quota,latemount,resize,reservedsize=128m,checkpoint=fs,fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,keydirectory=/metadata/vold/metadata_encryption,fsverity,fscompress"
+        },
+        {
+          "line": 112,
+          "text": "/dev/block/by-name/boot /boot emmc defaults first_stage_mount,nofail,slotselect"
+        },
+        {
+          "line": 118,
+          "text": "/dev/block/by-name/vbmeta_vendor /vbmeta_vendor emmc defaults first_stage_mount,nofail,slotselect"
+        },
+        {
+          "line": 119,
+          "text": "/dev/block/by-name/vbmeta_system /vbmeta_system emmc defaults first_stage_mount,nofail,slotselect,avb=vbmeta"
+        }
+      ]
+    },
+    {
+      "file": "/mnt/e/新建文件夹/reference/n2f-usb-20261206/boot-layout.txt",
+      "bytes": 1452,
+      "sha256": "6888cc00d7665f40f15c55fc5ca83b3c5a56931f35222d417777b20e5a69844d",
+      "selected_lines": [
+        {
+          "line": 18,
+          "text": "CONFIG_MODULES=y"
+        },
+        {
+          "line": 19,
+          "text": "CONFIG_MODVERSIONS=y"
+        },
+        {
+          "line": 20,
+          "text": "# CONFIG_MODULE_SIG_FORCE is not set"
+        },
+        {
+          "line": 21,
+          "text": "CONFIG_USB_GADGET=y"
+        },
+        {
+          "line": 22,
+          "text": "CONFIG_PSTORE=y"
+        },
+        {
+          "line": 23,
+          "text": "CONFIG_PSTORE_RAM=y"
+        }
+      ]
+    },
+    {
+      "file": "/mnt/e/新建文件夹/n2f-6.12-lab/bringup/p0/live-v11-usb0-20261207-0638/console-ramoops-0.log",
+      "bytes": 55282,
+      "sha256": "995de4ae8f964daeb7f914c1234fe45420f406f8d12605ee85e66a2d0eb4934b",
+      "selected_lines": [
+        {
+          "line": 195,
+          "text": "[    0.016856][    T1] dyndbg: Ignore empty _ddebug table in a CONFIG_DYNAMIC_DEBUG_CORE build"
+        },
+        {
+          "line": 211,
+          "text": "[    0.023940][    T0] CPU features: SANITY CHECK: Unexpected variation in SYS_ID_AA64MMFR1_EL1. Boot CPU: 0x00000011212122, CPU4: 0x00000010212122"
+        },
+        {
+          "line": 216,
+          "text": "[    0.024800][    T0] CPU features: SANITY CHECK: Unexpected variation in SYS_ID_AA64MMFR1_EL1. Boot CPU: 0x00000011212122, CPU5: 0x00000010212122"
+        },
+        {
+          "line": 220,
+          "text": "[    0.025688][    T0] CPU features: SANITY CHECK: Unexpected variation in SYS_ID_AA64MMFR1_EL1. Boot CPU: 0x00000011212122, CPU6: 0x00000010212122"
+        },
+        {
+          "line": 224,
+          "text": "[    0.026495][    T0] CPU features: SANITY CHECK: Unexpected variation in SYS_ID_AA64MMFR1_EL1. Boot CPU: 0x00000011212122, CPU7: 0x00000010212122"
+        },
+        {
+          "line": 455,
+          "text": "[    0.433562][    T1] armv8-pmu pmu-a710: hw perfevents: failed to register PMU devices!"
+        },
+        {
+          "line": 541,
+          "text": "[    0.434970][    T1] armv8-pmu pmu-x2: hw perfevents: failed to register PMU devices!"
+        },
+        {
+          "line": 627,
+          "text": "[    0.564837][    T1] Run /init as init process"
+        },
+        {
+          "line": 628,
+          "text": "[    0.565633][    T1] n2f: init start (v11 diagnostics)"
+        }
+      ]
+    },
+    {
+      "file": "/mnt/e/新建文件夹/n2f-6.12-lab/reference-route-20261207-v1/kernel__xaga__docs__17-gki-rebuild.md.txt",
+      "bytes": 27645,
+      "sha256": "20b284cff3b24f3c3949a9d7d65ddddb1f0ba8f0acd225128fa20122be34d1dc",
+      "selected_lines": [
+        {
+          "line": 198,
+          "text": "崩溃恢复运行，sys.boot_completed=1，system_server/zygote 均运行，"
+        },
+        {
+          "line": 220,
+          "text": "Recovery 回归后再次正常启动成功：sys.boot_completed=1，SurfaceFlinger/zygote"
+        },
+        {
+          "line": 221,
+          "text": "运行、bootanim stopped，KernelSU su 保持 uid0；未清除用户数据。"
+        },
+        {
+          "line": 246,
+          "text": "自动加载 CPU 调频模块；sys.boot_completed=1，三个策略均存在，默认 schedutil，"
+        },
+        {
+          "line": 309,
+          "text": "入口默认仍为lz4；gzip选项要求目标.config含CONFIG_RD_GZIP=y。"
+        },
+        {
+          "line": 318,
+          "text": "用户刷入后，读回 vendor_boot_a SHA256 与镜像一致，sys.boot_completed=1，"
+        },
+        {
+          "line": 358,
+          "text": "另将mtu3_xaga强制-DDEBUG改为CONFIG_DYNAMIC_DEBUG_CORE下的"
+        },
+        {
+          "line": 369,
+          "text": "34秒内sys.boot_completed=1，SIM1语音/数据IN_SERVICE、蓝牙ON、"
+        },
+        {
+          "line": 371,
+          "text": "内核日志仍保留从0秒开始的启动记录。未清除数据或改核心内核。"
+        },
+        {
+          "line": 381,
+          "text": "正常219/recovery162；补回已有CONFIG_MEDIATEK_SPMI_PMIC_ADC的Kbuild接线，"
+        },
+        {
+          "line": 429,
+          "text": "15.65秒声卡注册成功。约36秒sys.boot_completed=1，MD ready、"
+        }
+      ]
+    },
+    {
+      "file": "/mnt/e/新建文件夹/n2f-6.12-lab/reference-route-20261207-v1/kernel__xaga__scripts__gki-device-config.sh.txt",
+      "bytes": 2528,
+      "sha256": "753bf00b7577d271d8992f2f0fdbcb41cacabb3a28f927d9c00661bf99a9005e",
+      "selected_lines": [
+        {
+          "line": 14,
+          "text": "KCONFIG_EXT_PREFIX=\"$WS/kernel/kernel_device_modules-6.12/\" \\"
+        },
+        {
+          "line": 25,
+          "text": "        match = re.match(r'(?:# )?CONFIG_(\\w+)(?:=(.*)| is not set)$', line)"
+        },
+        {
+          "line": 39,
+          "text": "        sys.exit(f'Vendor configuration changed ABI-sensitive CONFIG_{name}')"
+        },
+        {
+          "line": 49,
+          "text": "        sys.exit(f'Required xaga driver silently disabled: CONFIG_{name}')"
+        }
+      ]
+    },
+    {
+      "file": "/mnt/e/新建文件夹/n2f-6.12-lab/reference-route-20261207-v1/kernel__xaga__scripts__pack-gki-vendor-boot.py.txt",
+      "bytes": 13145,
+      "sha256": "016dfdc270aa76451c77e231c06155a7d8fba236b1faf1ed7e2ffb391d83ae6e",
+      "selected_lines": [
+        {
+          "line": 62,
+          "text": "                   help='ramdisk codec; gzip requires CONFIG_RD_GZIP=y in the target kernel')"
+        },
+        {
+          "line": 77,
+          "text": "            and (not config.is_file() or 'CONFIG_RD_GZIP=y' not in config.read_text().splitlines())):"
+        },
+        {
+          "line": 78,
+          "text": "        p.error('gzip ramdisk requires verified CONFIG_RD_GZIP=y in the target kernel')"
+        },
+        {
+          "line": 80,
+          "text": "            and 'CONFIG_DEVICE_MODULES_MEDIATEK_WATCHDOG=m' in config.read_text().splitlines()"
+        },
+        {
+          "line": 133,
+          "text": "    if page != 4096 or header_size != 2128 or count != 1 or entry_size != 108 or table_size != 108:"
+        },
+        {
+          "line": 184,
+          "text": "        raise ValueError('Non-module cpio records changed')"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "reference-exists",
+      "level": "source-confirmed",
+      "text": "xaga repository exists; fixed README/docs report 6.12.58 Android boot_completed and retained user data. No independent device reproduction performed."
+    },
+    {
+      "id": "same-core",
+      "level": "source-confirmed",
+      "text": "Both choose ACK commit 67fe3c9df146f5752b3cd5c69c8e0460221a8018; toolchain/build and device integration differ. Not a pure upstream mainline claim."
+    },
+    {
+      "id": "different-purpose",
+      "level": "source-confirmed",
+      "text": "n2f candidate runs custom diagnostic PID1 without Android exec handoff, UFS driver chain or first-stage partition mounting. Even a fully working USB/90-second diagnostic cannot by itself reach Android."
+    },
+    {
+      "id": "no-direct-packer-reuse",
+      "level": "source-confirmed",
+      "text": "xaga vendor_boot packer requires one platform fragment; n2f saved header has two fragments. Direct use is rejected by its layout checks. Need n2f-specific unpack/repack contract, not changing the check to force acceptance."
+    },
+    {
+      "id": "build-environment",
+      "level": "bounded-check",
+      "text": "Historical first builds failed on missing Rust then NDK; third build succeeded. Current five checkout revisions match recorded manifest and reference artifacts rehash correctly. This does not certify hardware behavior or full official STG ABI."
+    },
+    {
+      "id": "abi-gap",
+      "level": "source-confirmed",
+      "text": "Local trimmed Kleaf reference has 9938 export records, not xaga untrimmed reported 18283. Existing seven modules match local CRCs; no conclusion of corruption from different counts. Full official STG check remains unperformed locally."
+    },
+    {
+      "id": "firmware-dt",
+      "level": "unresolved",
+      "text": "Local CPU-feature variation and PMU registration warnings remain; stock base/overlay inventory is not proof of active merged DT or compatibility. Reference xaga DT/platform and firmware ABI fixes must not be copied by chip-name substitution."
+    },
+    {
+      "id": "data",
+      "level": "bounded-check",
+      "text": "Reference author's no-data-wipe report contradicts categorical GKI-requires-format assumption. n2f fstab uses F2FS encryption and metadata keys and includes check/formattable/resize paths; preserving n2f data is unverified, and unmodified Android init is not a read-only test."
+    }
+  ],
+  "next_work": [
+    "offline n2f boot-chain inventory: exact generic/vendor ramdisk init, fstab, normal/recovery module selection and DT overlay/LK contracts; do not execute extracted code",
+    "derive minimal UFS supplier chain from actual n2f DT and fixed 5.10/6.12 source comparison: clock/power/reset/PHY/IOMMU as actually referenced, not bulk compilation",
+    "create evidence-backed Android first-stage plan distinct from diagnostic candidate; test storage identity without mounting/fsck/data/RPMB writes before Android integration",
+    "retain v13 as optional bounded WDT/PHY diagnostic; no automatic device test or unrelated lifecycle expansion"
+  ],
+  "limits": [
+    "Furruka original post URLs were not recovered",
+    "upstream author local raw logs are not present in this capture",
+    "no full STG rerun or complete compiler-binary audit",
+    "no phone read/write or new driver compilation"
+  ]
+}

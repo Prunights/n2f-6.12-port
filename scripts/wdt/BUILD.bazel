@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: GPL-2.0-only
+load("//build/kernel/kleaf:kernel.bzl", "ddk_module")
+
+# Offline candidate. The n2f base DT has the mt6589 fallback used by its stock
+# WDT module. No MT6983 reset-controller data is invented for this target.
+ddk_module(
+    name = "mtk_wdt",
+    srcs = ["mtk_wdt.c"],
+    out = "mtk_wdt.ko",
+    kernel_build = "//common:kernel_aarch64",
+    generate_btf = True,
+    # The n2f 5.10 source calls watchdog_stop_on_reboot() unconditionally.
+    local_defines = ["CONFIG_MEDIATEK_WATCHDOG_STOP_ON_REBOOT=1"],
+)

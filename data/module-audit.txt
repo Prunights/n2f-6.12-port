@@ -1,0 +1,329 @@
+n2f / MT6983 6.12 offline first-stage inventory
+
+Exact normalized source basename or explicit search hint; no Kbuild, compatible, firmware, probe or KMI equivalence inferred from the filename counts. Dependencies are only those present in the captured ramdisk metadata, not proof of a complete boot closure.
+
+Manual Kbuild spot checks (not included in the filename counts below):
+- OPPO 5.10 drivers/clk/mediatek/Makefile defines clk-common.o as a MediaTek composite (clk-mtk.o, clk-pll.o, clk-gate.o, etc.). The SiRF clk-common.c same-stem entry is a false positive for n2f. This Makefile also has CONFIG_COMMON_CLK_MT6983 -> clk-mt6983.o.
+- OPPO 5.10 drivers/scsi/ufs/Makefile delegates CONFIG_SCSI_UFS_MEDIATEK to vendor/ and builds ufs-mediatek-dbg.o separately. Inspect the vendor subdirectory before using the same-stem 6.12 UFS candidate.
+- xaga 6.12 kernel/kernel_device_modules-6.12/drivers/watchdog/Makefile explicitly builds mtk_wdt.o under CONFIG_DEVICE_MODULES_MEDIATEK_WATCHDOG. This is a build target, not proof of n2f binding or 6.12 ABI compliance.
+
+normal_entries: 220
+normal_unique_modules: 215
+recovery_entries: 233
+ramdisk_ko_paths: 255
+normal_with_dependency_metadata: 215
+normal_exact_stem_oppo510: 155
+normal_exact_stem_xaga612: 96
+normal_exact_stem_oppo612_x9: 117
+normal_duplicates: {'mtk_dramc': 2, 'mtk_dvfsrc': 2, 'mtk_dvfsrc_regulator': 2, 'mtk_emi': 2, 'panel_alpha_jdi_nt36672e_vdo_60hz': 2}
+priority_deps_not_in_vendor_ramdisk: []
+
+Source-index commit pins:
+oppo510-core: 7ed9d584cd7f5ef3a176297c2da179764b62476b
+oppo510-modules: 10e8ef24de180ae3c5acc30405b4e5551976ceae
+xaga612-reference: 499570b05bedcdfa3156cc90801ed96e4a7a91c2
+oppo612-x9: 4d505a4292dab3176a45fec66dc85debc362e24c
+
+[watchdog] observed dependency closure (1 names): mtk_wdt
+  mtk_wdt | hard-deps: - | evidence: modules.dep + ELF .modinfo
+    oppo510-core (same stem): drivers/watchdog/mtk_wdt.c
+    xaga612-reference (same stem): kernel/kernel_device_modules-6.12/drivers/watchdog/mtk_wdt.c
+    oppo612-x9 (same stem): kernel/kernel_device_modules-6.12/drivers/watchdog/mtk_wdt.c, vendor/oplus/kernel/dfr/qcom/mtk_wdt/mtk_wdt.c
+
+[clock-pinctrl] observed dependency closure (9 names): aee_aed, buildvariant, clk_common, clk_mt6983, mrdump, oplus_project, oplusboot, pinctrl_mt6983, pinctrl_mtk_v2
+  clk_common | hard-deps: aee_aed, mrdump | evidence: modules.dep + ELF .modinfo
+    oppo510-core (same stem): drivers/clk/sirf/clk-common.c
+    oppo510-core (hint only): drivers/clk/mediatek/clk-mtk.c
+    xaga612-reference (hint only): kernel/kernel_device_modules-6.12/drivers/clk/mediatek/clk-mtk.c
+    oppo612-x9 (hint only): kernel/kernel_device_modules-6.12/drivers/clk/mediatek/clk-mtk.c
+  clk_mt6983 | hard-deps: aee_aed, clk_common, mrdump | evidence: modules.dep + ELF .modinfo
+    oppo510-core (same stem): drivers/clk/mediatek/clk-mt6983.c
+  pinctrl_mtk_v2 | hard-deps: buildvariant, oplus_project, oplusboot | evidence: modules.dep + ELF .modinfo
+    oppo510-core (hint only): drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c
+    xaga612-reference (hint only): kernel/kernel_device_modules-6.12/drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c
+    oppo612-x9 (hint only): kernel/kernel_device_modules-6.12/drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c
+  pinctrl_mt6983 | hard-deps: buildvariant, oplus_project, oplusboot, pinctrl_mtk_v2 | evidence: modules.dep + ELF .modinfo
+    oppo510-core (same stem): drivers/pinctrl/mediatek/pinctrl-mt6983.c
+
+[pmic-power] observed dependency closure (10 names): aee_aed, mrdump, mt6315_regulator, mt6363_regulator, mtk_pmic_wrap, mtk_scpsys, mtk_scpsys_mt6983, mtk_spmi_pmic, regmap_spmi, spmi_mtk_pmif
+  mtk_pmic_wrap | hard-deps: - | evidence: modules.dep + ELF .modinfo
+    oppo510-core (same stem): drivers/soc/mediatek/mtk-pmic-wrap.c
+    xaga612-reference (same stem): kernel/kernel_device_modules-6.12/drivers/soc/mediatek/mtk-pmic-wrap.c
+    oppo612-x9 (same stem): kernel/kernel_device_modules-6.12/drivers/soc/mediatek/mtk-pmic-wrap.c
+  mtk_spmi_pmic | hard-deps: regmap_spmi | evidence: modules.dep + ELF .modinfo
+    oppo510-core (same stem): drivers/mfd/mtk-spmi-pmic.c
+    xaga612-reference (same stem): kernel/kernel_device_modules-6.12/drivers/mfd/mtk-spmi-pmic.c
+    oppo612-x9 (same stem): kernel/kernel_device_modules-6.12/drivers/mfd/mtk-spmi-pmic.c
+  spmi_mtk_pmif | hard-deps: aee_aed, mrdump | evidence: modules.dep + ELF .modinfo
+    xaga612-reference (same stem): kernel/kernel_device_modules-6.12/drivers/spmi/spmi-mtk-pmif.c
+    oppo612-x9 (same stem): kernel/kernel_device_modules-6.12/drivers/spmi/spmi-mtk-pmif.c
+  mt6315_regulator | hard-deps: - | evidence: modules.dep + ELF .modinfo
+    oppo510-core (same stem): drivers/regulator/mt6315-regulator.c
+    xaga612-reference (same stem): kernel/kernel_device_modules-6.12/drivers/regulator/mt6315-regulator.c
+    oppo612-x9 (same stem): kernel/kernel_device_modules-6.12/drivers/regulator/mt6315-regulator.c
+  mt6363_regulator | hard-deps: - | evidence: modules.dep + ELF .modinfo
+    oppo510-core (same stem): drivers/regulator/mt6363-regulator.c
+    xaga612-reference (same stem): kernel/kernel_device_modules-6.12/drivers/regulator/mt6363-regulator.c
+    oppo612-x9 (same stem): kernel/kernel_device_modules-6.12/drivers/regulator/mt6363-regulator.c
+  mtk_scpsys | hard-deps: - | evidence: modules.dep + ELF .modinfo
+    oppo510-core (same stem): drivers/soc/mediatek/mtk-scpsys.c
+    xaga612-reference (same stem): kernel/kernel_device_modules-6.12/drivers/soc/mediatek/mtk-scpsys.c
+    oppo612-x9 (same stem): kernel/kernel_device_modules-6.12/drivers/soc/mediatek/mtk-scpsys.c
+  mtk_scpsys_mt6983 | hard-deps: mtk_scpsys | evidence: modules.dep + ELF .modinfo
+    oppo510-core (same stem): drivers/soc/mediatek/mtk-scpsys-mt6983.c
+
+[ufs-rpmb] observed dependency closure (15 names): aee_aed, blocktag, buildvariant, device_info, mcDrvModule, mrdump, mtk_boot_common, oplus_phoenix, oplus_project, oplusboot, phy_mtk_ufs, rpmb, rpmb_mtk, ufs_mediatek_dbg, ufs_mediatek_mod
+  phy_mtk_ufs | hard-deps: - | evidence: modules.dep + ELF .modinfo
+    oppo510-core (same stem): drivers/phy/mediatek/phy-mtk-ufs.c
+    xaga612-reference (same stem): kernel/kernel_device_modules-6.12/drivers/phy/mediatek/phy-mtk-ufs.c
+    oppo612-x9 (same stem): kernel/kernel_device_modules-6.12/drivers/phy/mediatek/phy-mtk-ufs.c
+  ufs_mediatek_mod | hard-deps: aee_aed, blocktag, buildvariant, device_info, mrdump, oplus_project, oplusboot, rpmb, ufs_mediatek_dbg | evidence: modules.dep + ELF .modinfo
+    oppo510-core (hint only): drivers/scsi/ufs/ufs-mediatek.c
+    xaga612-reference (hint only): kernel/kernel_device_modules-6.12/drivers/ufs/ufs-mediatek.c
+    oppo612-x9 (hint only): kernel/kernel_device_modules-6.12/drivers/ufs/ufs-mediatek.c
+  rpmb | hard-deps: - | evidence: modules.dep + ELF .modinfo
+  rpmb_mtk | hard-deps: aee_aed, blocktag, buildvariant, device_info, mcDrvModule, mrdump, mtk_boot_common, oplus_phoenix, oplus_project, oplusboot, rpmb, ufs_mediatek_dbg, ufs_mediatek_mod | evidence: modules.dep + ELF .modinfo
+    oppo510-core (same stem): drivers/char/rpmb/rpmb-mtk.c
+    xaga612-reference (same stem): kernel/kernel_device_modules-6.12/drivers/char/rpmb/rpmb-mtk.c
+    oppo612-x9 (same stem): kernel/kernel_device_modules-6.12/drivers/char/rpmb/rpmb-mtk.c
+
+[usb-diag] observed dependency closure (6 names): mtu3, pd_dbg_info, phy_mtk_xsphy, tcpc_class, tcpc_mt6375, xhci_mtk_hcd
+  phy_mtk_xsphy | hard-deps: - | evidence: modules.dep + ELF .modinfo
+    oppo510-core (same stem): drivers/phy/mediatek/phy-mtk-xsphy.c
+    xaga612-reference (same stem): kernel/kernel_device_modules-6.12/drivers/phy/mediatek/phy-mtk-xsphy.c, kernel/kernel_device_modules-6.12/drivers/phy/mediatek/xsphy_xaga/phy-mtk-xsphy.c
+    oppo612-x9 (same stem): kernel/kernel_device_modules-6.12/drivers/phy/mediatek/phy-mtk-xsphy.c
+  mtu3 | hard-deps: - | evidence: modules.dep + ELF .modinfo
+    oppo510-core (hint only): drivers/usb/mtu3/mtu3_core.c, drivers/usb/mtu3/mtu3_plat.c
+    xaga612-reference (hint only): kernel/kernel_device_modules-6.12/drivers/usb/mtu3/mtu3_core.c, kernel/kernel_device_modules-6.12/drivers/usb/mtu3/mtu3_plat.c, kernel/kernel_device_modules-6.12/drivers/usb/mtu3_xaga/mtu3_core.c, kernel/kernel_device_modules-6.12/drivers/usb/mtu3_xaga/mtu3_plat.c
+    oppo612-x9 (hint only): kernel/kernel_device_modules-6.12/drivers/usb/mtu3/mtu3_core.c, kernel/kernel_device_modules-6.12/drivers/usb/mtu3/mtu3_plat.c
+  xhci_mtk_hcd | hard-deps: - | evidence: modules.dep + ELF .modinfo
+    oppo510-core (hint only): drivers/usb/host/xhci-mtk.c
+    xaga612-reference (hint only): kernel/kernel_device_modules-6.12/drivers/misc/mediatek/usb/usb_xhci/xhci-mtk.c
+    oppo612-x9 (hint only): kernel/kernel_device_modules-6.12/drivers/misc/mediatek/usb/usb_xhci/xhci-mtk.c
+  tcpc_class | hard-deps: pd_dbg_info | evidence: modules.dep + ELF .modinfo
+  tcpc_mt6375 | hard-deps: pd_dbg_info, tcpc_class | evidence: modules.dep + ELF .modinfo
+    oppo510-core (same stem): drivers/misc/mediatek/typec/tcpc/tcpc_mt6375.c
+    xaga612-reference (same stem): kernel/kernel_device_modules-6.12/drivers/misc/mediatek/typec/tcpc/tcpc_mt6375.c
+    oppo612-x9 (same stem): kernel/kernel_device_modules-6.12/drivers/misc/mediatek/typec/tcpc/tcpc_mt6375.c
+
+[Normal load order; duplicates retained]
+001 mkp.ko | no exact stem
+002 bootprof.ko | oppo510-core
+003 dbgtop-drm.ko | oppo510-core, xaga612-reference, oppo612-x9
+004 irq-dbg.ko | oppo510-core, xaga612-reference, oppo612-x9
+005 mrdump.ko | no exact stem
+006 mtk_sync.ko | oppo510-core, xaga612-reference, oppo612-x9
+007 mtk_disp_notify.ko | oppo510-core, xaga612-reference, oppo612-x9
+008 aee_aed.ko | no exact stem
+009 aee_hangdet.ko | oppo510-core
+010 monitor_hang.ko | no exact stem
+011 mtk_printk_ctrl.ko | oppo510-core, xaga612-reference, oppo612-x9
+012 log_store.ko | oppo510-core, xaga612-reference, oppo612-x9
+013 nvmem_mtk-devinfo.ko | no exact stem
+014 mtk_wdt.ko | oppo510-core, xaga612-reference, oppo612-x9
+015 sec-rng.ko | oppo510-core, xaga612-reference, oppo612-x9
+016 pinctrl-mtk-v2.ko | no exact stem
+017 pinctrl-mt6983.ko | oppo510-core
+018 clk-common.ko | oppo510-core
+019 clk-mt6983.ko | oppo510-core
+020 clk-mt6983-mm.ko | oppo510-core
+021 clk-mt6983-mdp_grp.ko | oppo510-core
+022 clk-mt6983-imp_iic_wrap.ko | oppo510-core
+023 clk-mt6983-img.ko | oppo510-core
+024 clk-mt6983-cam.ko | oppo510-core
+025 clk-mt6983-ccu_main.ko | oppo510-core
+026 clk-mt6983-vcodec.ko | oppo510-core
+027 clk-mt6983-adsp_grp.ko | oppo510-core
+028 mtk-pmic-wrap.ko | oppo510-core, xaga612-reference, oppo612-x9
+029 mtk-spmi-pmic.ko | oppo510-core, xaga612-reference, oppo612-x9
+030 spmi-mtk-pmif.ko | xaga612-reference, oppo612-x9
+031 mt6315-regulator.ko | oppo510-core, xaga612-reference, oppo612-x9
+032 mt6363-regulator.ko | oppo510-core, xaga612-reference, oppo612-x9
+033 mtk-vmm-spm.ko | oppo510-core, xaga612-reference, oppo612-x9
+034 mtk-scpsys.ko | oppo510-core, xaga612-reference, oppo612-x9
+035 mtk-scpsys-mt6983.ko | oppo510-core
+036 mtk-scpsys-bringup.ko | oppo510-core, xaga612-reference, oppo612-x9
+037 clk-bringup.ko | oppo510-core, xaga612-reference, oppo612-x9
+038 pd-chk-mt6983.ko | no exact stem
+039 mt6983_dcm.ko | no exact stem
+040 mtk_dcm.ko | oppo510-core, xaga612-reference, oppo612-x9
+041 mtk_dramc.ko | no exact stem
+042 mtk-dvfsrc.ko | oppo510-core, xaga612-reference, oppo612-x9
+043 mtk-dvfsrc-regulator.ko | oppo510-core, xaga612-reference, oppo612-x9
+044 mtk-emi.ko | oppo510-core, xaga612-reference, oppo612-x9
+045 mtk-smi.ko | oppo510-core, xaga612-reference, oppo612-x9
+046 mtk-smi-dbg.ko | oppo510-core, xaga612-reference, oppo612-x9
+047 mtk-icc-core.ko | no exact stem
+048 mtk-mmdvfs.ko | oppo510-core, xaga612-reference, oppo612-x9
+049 mtk-mmdvfs-debug.ko | oppo510-core, xaga612-reference, oppo612-x9
+050 mmqos-common.ko | no exact stem
+051 mmqos-mt6983.ko | oppo510-core
+052 iommu_debug.ko | oppo510-core, xaga612-reference, oppo612-x9
+053 iommu_secure.ko | oppo510-core, xaga612-reference, oppo612-x9
+054 mtk_iommu.ko | oppo510-core, xaga612-reference, oppo612-x9
+055 mtk_mm_heap.ko | oppo510-core
+056 system_heap.ko | oppo510-core
+057 oplus_boost_pool_mtk.ko | oppo510-modules, oppo612-x9
+058 oplus_mm_kevent.ko | oppo510-modules, oppo612-x9
+059 oplus_mm_kevent_fb.ko | oppo510-modules, oppo612-x9
+060 mtk-cmdq-drv-ext.ko | no exact stem
+061 cmdq-platform-mt6983.ko | oppo510-core
+062 rt4831a_drv.ko | oppo510-core, xaga612-reference, oppo612-x9
+063 mdp_drv_mt6983.ko | no exact stem
+064 cmdq_helper_inf.ko | oppo510-core, xaga612-reference, oppo612-x9
+065 mtk-mml.ko | no exact stem
+066 mtk-mml-mt6983.ko | no exact stem
+067 mtk_panel_ext.ko | oppo510-core, xaga612-reference, oppo612-x9
+068 panel-alpha-jdi-nt36672e-vdo-60hz.ko | oppo510-core, xaga612-reference, oppo612-x9
+069 panel-alpha-jdi-nt36672e-vdo-120hz.ko | oppo510-core, xaga612-reference, oppo612-x9
+070 panel-truly-td4330-cmd.ko | oppo510-core, xaga612-reference, oppo612-x9
+071 panel-tianma-nt36672e-vdo-120hz-hfp.ko | oppo510-core, xaga612-reference, oppo612-x9
+072 panel-truly-ft8756-vdo.ko | oppo510-core, xaga612-reference, oppo612-x9
+073 aee_rs.ko | oppo510-core, xaga612-reference, oppo612-x9
+074 mmprofile.ko | oppo510-core, xaga612-reference, oppo612-x9
+075 mtk-uart-apdma.ko | oppo510-core, xaga612-reference, oppo612-x9
+076 oplusboot.ko | oppo510-modules, oppo612-x9
+077 buildvariant.ko | oppo510-modules, oppo612-x9
+078 oplus_project.ko | oppo510-modules, oppo612-x9
+079 mtk_boot_common.ko | oppo510-core, oppo612-x9
+080 mtk_force_shutdown.ko | oppo510-modules, oppo612-x9
+081 oplus_bootargs.ko | oppo510-modules, oppo612-x9
+082 8250_mtk.ko | oppo510-core, xaga612-reference, oppo612-x9
+083 phy-mtk-xsphy.ko | oppo510-core, xaga612-reference, oppo612-x9
+084 usb_boost.ko | no exact stem
+085 mtu3.ko | no exact stem
+086 xhci-mtk-hcd.ko | no exact stem
+087 mux_switch.ko | oppo510-core, xaga612-reference, oppo612-x9
+088 ps5170.ko | oppo510-core, xaga612-reference, oppo612-x9
+089 usb_dp_selector.ko | oppo510-core, xaga612-reference, oppo612-x9
+090 mt6373-regulator.ko | oppo510-core, xaga612-reference, oppo612-x9
+091 device_info.ko | oppo510-core, oppo510-modules, oppo612-x9
+092 oplus_bsp_fw_update.ko | no exact stem
+093 mtk-spmi-pmic-adc.ko | oppo510-core, xaga612-reference, oppo612-x9
+094 regmap-spmi.ko | oppo510-core
+095 oplus22823_tm_nt37705_fhd_dsi_cmd.ko | oppo510-core
+096 panel-alpha-jdi-nt36672e-vdo-60hz.ko | oppo510-core, xaga612-reference, oppo612-x9
+097 pinctrl-mt6373.ko | oppo510-core, xaga612-reference, oppo612-x9
+098 pinctrl-mtk-common-v2_debug.ko | oppo510-core, xaga612-reference, oppo612-x9
+099 cqhci.ko | no exact stem
+100 mtk-mmc-autok.ko | oppo510-core
+101 mtk-mmc-dbg.ko | oppo510-core, xaga612-reference, oppo612-x9
+102 mtk-mmc.ko | oppo510-core, xaga612-reference, oppo612-x9
+103 phy-mtk-ufs.ko | oppo510-core, xaga612-reference, oppo612-x9
+104 rpmb.ko | no exact stem
+105 rpmb-mtk.ko | oppo510-core, xaga612-reference, oppo612-x9
+106 ufs-mediatek-mod.ko | no exact stem
+107 ufs-mediatek-dbg.ko | oppo510-core, xaga612-reference, oppo612-x9
+108 blocktag.ko | no exact stem
+109 pidmap.ko | oppo510-core, xaga612-reference, oppo612-x9
+110 mtk-pmic-keys.ko | oppo510-core, xaga612-reference, oppo612-x9
+111 mtk-kpd.ko | oppo510-core, xaga612-reference, oppo612-x9
+112 i2c-mt65xx.ko | oppo510-core, xaga612-reference, oppo612-x9
+113 rtc-mt6685.ko | oppo510-core, xaga612-reference, oppo612-x9
+114 emi.ko | no exact stem
+115 emi-mpu.ko | oppo510-core
+116 mtk_dramc.ko | no exact stem
+117 mtk-dvfsrc.ko | oppo510-core, xaga612-reference, oppo612-x9
+118 mtk-dvfsrc-regulator.ko | oppo510-core, xaga612-reference, oppo612-x9
+119 mtk-emi.ko | oppo510-core, xaga612-reference, oppo612-x9
+120 spi-mt65xx.ko | oppo510-core, xaga612-reference, oppo612-x9
+121 mt6375.ko | oppo510-core, xaga612-reference, oppo612-x9
+122 extdev_io_class.ko | oppo510-core, xaga612-reference, oppo612-x9
+123 mt6338-core.ko | oppo510-core, xaga612-reference, oppo612-x9
+124 mt6685-core.ko | oppo510-core, xaga612-reference, oppo612-x9
+125 mt6685-audclk.ko | oppo510-core, xaga612-reference, oppo612-x9
+126 mt6338-auxadc.ko | oppo510-core, xaga612-reference, oppo612-x9
+127 rt5133-regulator.ko | oppo510-core, xaga612-reference, oppo612-x9
+128 rt6160-regulator.ko | oppo510-core, xaga612-reference, oppo612-x9
+129 wl2868c-regulator.ko | oppo510-core, xaga612-reference, oppo612-x9
+130 fan53870-regulator.ko | oppo510-core
+131 multi_regulator.ko | oppo510-core
+132 clkbuf.ko | no exact stem
+133 device-apc-common.ko | no exact stem
+134 device-apc-mt6983.ko | no exact stem
+135 teeperf.ko | no exact stem
+136 mcDrvModule.ko | no exact stem
+137 isee.ko | no exact stem
+138 industrialio-triggered-buffer.ko | oppo510-core
+139 kfifo_buf.ko | oppo510-core
+140 mt6375-adc.ko | oppo510-core, xaga612-reference, oppo612-x9
+141 mt6375-auxadc.ko | oppo510-core, xaga612-reference, oppo612-x9
+142 adapter_class.ko | oppo510-core, xaga612-reference, oppo612-x9
+143 charger_class.ko | oppo510-core, xaga612-reference, oppo612-x9
+144 mtk_charger_algorithm_class.ko | oppo510-core, xaga612-reference, oppo612-x9
+145 mt6375-charger.ko | oppo510-core, xaga612-reference, oppo612-x9
+146 pd_dbg_info.ko | oppo510-core, oppo510-modules, xaga612-reference, oppo612-x9
+147 tcpc_class.ko | no exact stem
+148 tcpc_mt6375.ko | oppo510-core, xaga612-reference, oppo612-x9
+149 mtk_chg_type_det.ko | oppo510-core, xaga612-reference, oppo612-x9
+150 mtk_pep40.ko | no exact stem
+151 mtk_pd_charging.ko | no exact stem
+152 mtk_pep20.ko | no exact stem
+153 mtk_pep.ko | no exact stem
+154 oplus21007_samsung_amb670yf01_qhd_dsi_cmd.ko | oppo510-core
+155 oplus22021_boe_nt37701a_fhd_dsi_cmd.ko | oppo510-core
+156 oplus22021_samsung_amf680cm01_fhd_dsi_cmd.ko | oppo510-core
+157 oplus22921_novatek_nt36532w_vdo_144hz.ko | oppo510-core
+158 ktz8866.ko | oppo510-core, xaga612-reference, oppo612-x9
+159 oplus22021_boe_nt37705_fhd_cmd.ko | oppo510-core
+160 panel-foldable-fhd-cmd.ko | oppo510-core
+161 mediatek-drm.ko | no exact stem
+162 mt6375-battery.ko | no exact stem
+163 pwm-mtk-disp.ko | oppo510-core, xaga612-reference, oppo612-x9
+164 leds-mtk.ko | oppo510-core, xaga612-reference, oppo612-x9
+165 leds-mtk-disp.ko | oppo510-core, xaga612-reference, oppo612-x9
+166 leds-mtk-pwm.ko | oppo510-core, xaga612-reference, oppo612-x9
+167 extcon-mtk-usb.ko | oppo510-core, xaga612-reference, oppo612-x9
+168 oplus_keyboard_i2c_hid.ko | no exact stem
+169 oplus_keyboard_hid_pogopin.ko | no exact stem
+170 oplus_bsp_tp_custom.ko | no exact stem
+171 oplus_bsp_tri_key.ko | no exact stem
+172 oplus_bsp_mxm_down.ko | no exact stem
+173 oplus_bsp_mxm_up.ko | no exact stem
+174 oplus_bsp_ist_down.ko | no exact stem
+175 oplus_bsp_ist_up.ko | no exact stem
+176 tcpci_late_sync.ko | oppo510-core, oppo510-modules, xaga612-reference, oppo612-x9
+177 mtk-dvfsrc-helper.ko | no exact stem
+178 mtk-dvfsrc-devfreq.ko | oppo510-core, xaga612-reference, oppo612-x9
+179 clk-chk-mt6983.ko | no exact stem
+180 mtk-mbox-mailbox.ko | oppo510-core, xaga612-reference, oppo612-x9
+181 tinysys-scmi.ko | no exact stem
+182 mtk-mminfra-debug.ko | oppo510-core, xaga612-reference, oppo612-x9
+183 pmic_lbat_service.ko | oppo510-core, xaga612-reference, oppo612-x9
+184 reset-ti-syscon.ko | oppo510-core, xaga612-reference, oppo612-x9
+185 adsp.ko | no exact stem
+186 mtk_slbc.ko | no exact stem
+187 slbc_mt6983.ko | oppo510-core
+188 slbc_ipi.ko | oppo510-core, xaga612-reference, oppo612-x9
+189 oplus_omrg.ko | oppo510-modules, oppo612-x9
+190 mediatek-cpufreq-hw.ko | oppo510-core
+191 cpufreq_bouncing.ko | oppo510-modules, oppo612-x9
+192 vcp_status.ko | oppo510-core, xaga612-reference, oppo612-x9
+193 meta.ko | oppo510-core
+194 cfg80211.ko | oppo510-core, xaga612-reference, oppo612-x9
+195 mac80211.ko | oppo510-core
+196 mtk-socinfo.ko | oppo510-core, xaga612-reference, oppo612-x9
+197 rt_pd_manager.ko | oppo510-core, oppo510-modules, xaga612-reference, oppo612-x9
+198 oplus_bsp_mm_osvelte.ko | no exact stem
+199 oplus_nfc.ko | oppo510-core, oppo612-x9
+200 pn553.ko | oppo510-core
+201 sn_ese.ko | no exact stem
+202 nfc_i2c.ko | no exact stem
+203 p73.ko | oppo510-core, oppo510-modules, xaga612-reference, oppo612-x9
+204 oplus_secure_harden.ko | oppo510-modules, oppo612-x9
+205 oplus_security_guard.ko | no exact stem
+206 oplus_security_keventupload.ko | no exact stem
+207 arm_dsu_pmu.ko | oppo510-core
+208 mtk-swpm-perf-arm-pmu.ko | no exact stem
+209 cache-parity.ko | oppo510-core, xaga612-reference, oppo612-x9
+210 emi-slb.ko | oppo510-core
+211 sim_detect.ko | oppo510-modules, oppo612-x9
+212 oplus_gpio.ko | oppo510-modules, oppo612-x9
+213 kernel_fb.ko | oppo510-modules, oppo612-x9
+214 oplus_phoenix.ko | no exact stem
+215 oplus_kmsg_wb.ko | oppo510-modules, oppo612-x9
+216 shutdown_detect.ko | oppo510-modules, oppo612-x9
+217 olc.ko | no exact stem
+218 horae_shell_temp.ko | oppo510-modules, oppo612-x9
+219 oplus_ipa_thermal.ko | oppo510-modules, oppo612-x9
+220 oplus_bsp_look_around.ko | no exact stem

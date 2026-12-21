@@ -1,0 +1,23 @@
+{
+  "oppo510-core": {
+    "path": "oppo510-core.c",
+    "git_commit": "7ed9d584cd7f5ef3a176297c2da179764b62476b",
+    "git_blob": "7e6cd07f2bc7aba92bc0d91de4577242fdc4c524",
+    "origin": "https://raw.githubusercontent.com/oppo-source/android_kernel_5.10_oppo_mt6983/7ed9d584cd7f5ef3a176297c2da179764b62476b/drivers/watchdog/mtk_wdt.c",
+    "sha256": "7f223188ccfff05373b9ba734d891f4ea0416d5ff9d68241f2dff01f09a75884"
+  },
+  "xaga612-reference": {
+    "path": "xaga612-reference.c",
+    "git_commit": "499570b05bedcdfa3156cc90801ed96e4a7a91c2",
+    "git_blob": "b88bdffd71b67efa52e28ef99c2508c055e47d93",
+    "origin": "https://raw.githubusercontent.com/BkaNeko/xaga-6.12-kernel/499570b05bedcdfa3156cc90801ed96e4a7a91c2/kernel/kernel_device_modules-6.12/drivers/watchdog/mtk_wdt.c",
+    "sha256": "47cdf1f2f37b4f7a34d841fa785d3643eb3d9b155bb4fcd012688caa982cbccc"
+  },
+  "oppo612-x9": {
+    "path": "oppo612-x9.c",
+    "git_commit": "4d505a4292dab3176a45fec66dc85debc362e24c",
+    "git_blob": "b88bdffd71b67efa52e28ef99c2508c055e47d93",
+    "origin": "https://raw.githubusercontent.com/oppo-source/android_kernel_modules_and_devicetree_oppo_mt6993/4d505a4292dab3176a45fec66dc85debc362e24c/kernel/kernel_device_modules-6.12/drivers/watchdog/mtk_wdt.c",
+    "sha256": "47cdf1f2f37b4f7a34d841fa785d3643eb3d9b155bb4fcd012688caa982cbccc"
+  }
+}
